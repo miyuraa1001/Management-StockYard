@@ -69,7 +69,7 @@
     
     <!-- Top Header Bar (Sticky Glass Mobile Header & Floating Glass Desktop Header) -->
     <header class="w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_12px_-3px_rgba(15,23,42,0.05)] md:bg-transparent md:backdrop-blur-none md:border-b-0 md:shadow-none md:px-6 lg:px-8 md:pt-3 md:pb-1 sticky top-0 z-30 flex-shrink-0 pt-safe">
-      <div class="max-w-[1440px] mx-auto w-full px-3.5 sm:px-5 md:px-5 lg:px-6 py-2.5 md:py-3 md:rounded-[22px] md:bg-white/92 md:backdrop-blur-xl md:border md:border-white/95 md:shadow-[0_12px_32px_-10px_rgba(15,23,42,0.12),0_2px_8px_-2px_rgba(37,99,235,0.06)] md:ring-1 md:ring-slate-900/[0.04] flex items-center justify-between gap-2.5 md:gap-4 lg:gap-6">
+      <div class="max-w-[1440px] mx-auto w-full px-3.5 sm:px-5 md:px-5 lg:px-6 py-2.5 md:py-3 md:rounded-[22px] md:bg-white md:border md:border-slate-200/90 md:shadow-[0_12px_32px_-8px_rgba(15,23,42,0.14),0_4px_12px_-4px_rgba(37,99,235,0.08)] md:ring-1 md:ring-slate-900/[0.05] flex items-center justify-between gap-2.5 md:gap-4 lg:gap-6">
         <!-- Left: Logo, Divider & Branch Info (Never Truncated on Desktop) -->
         <div class="flex items-center space-x-2.5 sm:space-x-3 md:space-x-3.5 min-w-0 md:flex-shrink-0">
           <!-- Logo Resmi Daihatsu (Larger & Crisp) -->
@@ -1609,7 +1609,7 @@
       <!-- ======================================================== -->
       <!-- SECTION 4: SETTINGS (PENGATURAN & PROFIL OPERATOR) -->
       <!-- ======================================================== -->
-      <section id="viewSettings" class="hidden max-w-4xl mx-auto w-full space-y-4 md:space-y-5">
+      <section id="viewSettings" class="hidden max-w-5xl mx-auto w-full space-y-4 md:space-y-5">
         
         <!-- ======================================================== -->
         <!-- VIEW A: PENGATURAN UTAMA (SINGLE-COLUMN STACKED LAYOUT) -->
@@ -1639,45 +1639,45 @@
           </div>
 
           <!-- 1. INFO USER: Profile Hero Card (Astra Daihatsu Staff) -->
-          <div onclick="UI.openEditProfilePage()" class="bg-[#2F65F6] rounded-[26px] p-5 sm:p-6 text-white shadow-md hover:shadow-lg transition cursor-pointer relative overflow-hidden group active:scale-[0.99]" title="Ketuk untuk Edit Profil">
+          <div onclick="UI.openEditProfilePage()" class="bg-[#2F65F6] rounded-[28px] p-6 sm:p-8 text-white shadow-md hover:shadow-lg transition cursor-pointer relative overflow-hidden group active:scale-[0.99]" title="Ketuk untuk Edit Profil">
             <!-- Subtle background ambient glow -->
-            <div class="absolute -right-8 -bottom-8 w-44 h-44 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -right-8 -bottom-8 w-52 h-52 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
 
-            <div class="relative z-10 space-y-4">
+            <div class="relative z-10 space-y-5">
               <!-- Card Header: Badge & Quick Action -->
               <div class="flex items-center justify-between">
-                <span class="text-[9.5px] font-extrabold uppercase tracking-wider bg-white/15 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20 text-white">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider bg-white/15 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 text-white">
                   Petugas Terverifikasi DSO
                 </span>
                 <div class="text-white/80 group-hover:text-white group-hover:translate-x-0.5 transition-transform flex items-center space-x-1 text-xs font-bold">
-                  <span class="hidden sm:inline">Edit Profil</span>
+                  <span class="hidden sm:inline">Edit</span>
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                 </div>
               </div>
 
               <!-- Avatar, Info & Desktop Action Button -->
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div class="flex items-center space-x-4 min-w-0">
-                  <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full border-2 border-white/90 overflow-hidden bg-white/20 flex-shrink-0 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+                <div class="flex items-center space-x-4 sm:space-x-5 min-w-0">
+                  <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-white/90 overflow-hidden bg-white/20 flex-shrink-0 shadow-sm">
                     <img id="profileCardAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80" alt="Foto Profil" class="w-full h-full object-cover">
                   </div>
                   <div class="min-w-0 flex-1">
-                    <h3 id="profileCardName" class="text-base sm:text-lg font-bold text-white tracking-tight truncate">ADMIN HEAD / BRANCH MANAGER</h3>
-                    <div class="flex items-center space-x-1.5 mt-0.5">
-                      <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 flex-shrink-0"></span>
-                      <p id="profileCardRole" class="text-xs text-white/90 font-bold tracking-wide truncate">ADMIN HEAD / BRANCH MANAGER</p>
+                    <h3 id="profileCardName" class="text-base sm:text-xl font-black text-white tracking-tight truncate">ADMIN HEAD / BRANCH MANAGER</h3>
+                    <div class="flex items-center space-x-1.5 mt-1">
+                      <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
+                      <p id="profileCardRole" class="text-xs sm:text-sm text-white/90 font-bold tracking-wide truncate">ADMIN HEAD / BRANCH MANAGER</p>
                     </div>
-                    <div class="mt-2 pt-2 border-t border-white/15">
-                      <span class="text-[9px] uppercase tracking-wider text-white/70 font-semibold block leading-none">Lokasi Penugasan / Cabang</span>
-                      <span id="profileCardBranch" class="text-xs font-bold text-white truncate leading-tight mt-0.5 block">Sentra Lampung • Astra Daihatsu DSO Lampung</span>
+                    <div class="mt-3 pt-2.5 border-t border-white/20">
+                      <span class="text-[9.5px] uppercase tracking-wider text-white/70 font-semibold block leading-none">Lokasi Penugasan / Cabang</span>
+                      <span id="profileCardBranch" class="text-xs sm:text-sm font-bold text-white truncate leading-tight mt-1 block">Sentra Lampung • Astra Daihatsu DSO Lampung</span>
                     </div>
                   </div>
                 </div>
 
                 <!-- Edit Profile Action Button -->
                 <div class="sm:flex-shrink-0">
-                  <button type="button" onclick="event.stopPropagation(); UI.openEditProfilePage()" class="w-full sm:w-auto py-2.5 px-5 rounded-xl bg-white/20 hover:bg-white/30 border border-white/30 text-white text-xs font-bold transition flex items-center justify-center space-x-2 cursor-pointer active:scale-98 shadow-sm whitespace-nowrap">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                  <button type="button" onclick="event.stopPropagation(); UI.openEditProfilePage()" class="w-full sm:w-auto py-3 px-6 rounded-xl bg-white/20 hover:bg-white/30 border border-white/30 text-white text-xs font-bold transition flex items-center justify-center space-x-2 cursor-pointer active:scale-98 shadow-sm whitespace-nowrap">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
                     <span>Edit Profil</span>
                   </button>
                 </div>
@@ -1999,13 +1999,13 @@
               </div>
             </div>
 
-            <!-- Action Buttons: Request Permission & Test -->
-            <div class="flex flex-col sm:flex-row items-center gap-2.5 pt-1">
-              <button type="button" id="btnEnableAndroidNotif" onclick="NotificationService.requestPermission()" class="w-full sm:flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-black transition cursor-pointer flex items-center justify-center space-x-1.5 shadow-sm shadow-blue-600/20">
+            <!-- Action Buttons: Request Permission & Test (Stacked Vertically) -->
+            <div class="flex flex-col gap-2.5 pt-1">
+              <button type="button" id="btnEnableAndroidNotif" onclick="NotificationService.requestPermission()" class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-xs font-black transition cursor-pointer flex items-center justify-center space-x-2 shadow-sm shadow-blue-600/20">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                 <span>Izinkan Notifikasi di HP</span>
               </button>
-              <button type="button" id="btnTestAndroidNotif" onclick="NotificationService.testNotification()" class="w-full sm:w-auto py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-black transition cursor-pointer flex items-center justify-center space-x-1.5">
+              <button type="button" id="btnTestAndroidNotif" onclick="NotificationService.testNotification()" class="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-[0.99] text-slate-700 text-xs font-black transition cursor-pointer flex items-center justify-center space-x-2">
                 <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                 <span>Uji Notifikasi Sekarang</span>
               </button>
@@ -2037,24 +2037,22 @@
             </div>
           </div>
 
-          <!-- 7. KEAMANAN SESI PETUGAS (LOGOUT) -->
-          <div class="bg-white rounded-[26px] p-5 sm:p-6 shadow-sm border border-slate-200/70">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div class="flex items-center space-x-3.5 min-w-0">
-                <div class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                </div>
-                <div class="min-w-0">
-                  <h4 class="text-sm font-bold text-slate-900 leading-tight">Keamanan Sesi Petugas</h4>
-                  <p class="text-xs text-slate-400 font-medium mt-0.5 leading-tight">Sesi terhubung dengan identitas resmi yard DSO Lampung</p>
-                </div>
+          <!-- 7. KEAMANAN SESI PETUGAS (LOGOUT - STACKED VERTICALLY) -->
+          <div class="bg-white rounded-[26px] p-5 sm:p-6 shadow-sm border border-slate-200/70 space-y-4">
+            <div class="flex items-center space-x-3.5 min-w-0">
+              <div class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
               </div>
-
-              <button type="button" onclick="UI.openLogoutModal()" class="w-full sm:w-auto py-3 px-5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 text-xs font-black flex items-center justify-center space-x-2 transition cursor-pointer active:scale-[0.99] shadow-2xs flex-shrink-0">
-                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-                <span>Keluar dari Sesi Petugas (Logout)</span>
-              </button>
+              <div class="min-w-0">
+                <h4 class="text-sm font-bold text-slate-900 leading-tight">Keamanan Sesi Petugas</h4>
+                <p class="text-xs text-slate-400 font-medium mt-0.5 leading-tight">Sesi terhubung dengan identitas resmi yard DSO Lampung</p>
+              </div>
             </div>
+
+            <button type="button" onclick="UI.openLogoutModal()" class="w-full py-3 px-5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/80 text-xs font-black flex items-center justify-center space-x-2 transition cursor-pointer active:scale-[0.99] shadow-2xs">
+              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+              <span>Keluar dari Sesi Petugas (Logout)</span>
+            </button>
           </div>
 
           <!-- Clean Minimalist Copyright Footer -->
