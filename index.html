@@ -60,18 +60,18 @@
   </script>
 
   <!-- Modular Stylesheet -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261130-01">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261130-02">
 </head>
 <body class="h-[100dvh] text-slate-800 flex flex-col antialiased overflow-hidden">
 
   <!-- App Container (Full-Bleed Ambient Mesh Workspace with Single Clean Scrollbar) -->
   <div class="w-full h-[100dvh] relative overflow-hidden flex flex-col">
     
-    <!-- Top Header Bar (Sticky Glass Mobile Header & Solid White Desktop Header) -->
-    <header class="w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_12px_-3px_rgba(15,23,42,0.05)] sticky top-0 z-30 flex-shrink-0 pt-safe">
-      <div class="max-w-[1440px] mx-auto w-full px-3 sm:px-5 md:px-6 lg:px-8 py-2 md:py-2.5 flex items-center justify-between gap-2 sm:gap-3">
+    <!-- Top Header Bar (Sticky Glass Mobile Header & Floating Glass Desktop Header) -->
+    <header class="w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_12px_-3px_rgba(15,23,42,0.05)] md:bg-transparent md:backdrop-blur-none md:border-b-0 md:shadow-none md:px-6 lg:px-8 md:pt-3 md:pb-1 sticky top-0 z-30 flex-shrink-0 pt-safe">
+      <div class="max-w-[1440px] mx-auto w-full px-3.5 sm:px-5 md:px-5 lg:px-6 py-2.5 md:py-3 md:rounded-[22px] md:bg-white/92 md:backdrop-blur-xl md:border md:border-white/95 md:shadow-[0_12px_32px_-10px_rgba(15,23,42,0.12),0_2px_8px_-2px_rgba(37,99,235,0.06)] md:ring-1 md:ring-slate-900/[0.04] flex items-center justify-between gap-2.5 md:gap-4 lg:gap-6">
         <!-- Left: Logo, Divider & Branch Info (Never Truncated on Desktop) -->
-        <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0 md:flex-shrink-0">
+        <div class="flex items-center space-x-2.5 sm:space-x-3 md:space-x-3.5 min-w-0 md:flex-shrink-0">
           <!-- Logo Resmi Daihatsu (Larger & Crisp) -->
           <img src="assets/images/daihatsu-logo.png" alt="Logo Daihatsu" class="h-7 sm:h-8 md:h-9 w-auto object-contain mix-blend-multiply flex-shrink-0 select-none">
           
@@ -87,56 +87,59 @@
         </div>
 
         <!-- Center (Desktop Navigation Menu - Circular Inactive Icons, Animated Pill Active) -->
-        <nav class="hidden md:flex items-center gap-1.5 bg-slate-100/90 p-1 rounded-full border border-slate-200/80 flex-shrink-0" aria-label="Navigasi Utama">
+        <nav class="hidden md:flex items-center gap-1.5 bg-slate-100/90 p-1.5 rounded-full border border-slate-200/80 shadow-inner flex-shrink-0" aria-label="Navigasi Utama">
           <button onclick="switchTab('dashboard')" id="desk-nav-dashboard" title="Dashboard" aria-label="Dashboard" class="desk-nav-btn active rounded-full text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center whitespace-nowrap cursor-pointer">
-            <svg class="desk-nav-icon w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+            <svg class="desk-nav-icon w-[18px] h-[18px] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
             <span class="desk-nav-label">Dashboard</span>
           </button>
           <button onclick="switchTab('inventory')" id="desk-nav-inventory" title="Inventory" aria-label="Inventory" class="desk-nav-btn rounded-full text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center whitespace-nowrap cursor-pointer">
-            <svg class="desk-nav-icon w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            <svg class="desk-nav-icon w-[18px] h-[18px] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
             <span class="desk-nav-label">Inventory</span>
           </button>
           <button onclick="switchTab('history')" id="desk-nav-history" title="Riwayat Audit" aria-label="Riwayat Audit" class="desk-nav-btn rounded-full text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center whitespace-nowrap cursor-pointer">
-            <svg class="desk-nav-icon w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <svg class="desk-nav-icon w-[18px] h-[18px] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span class="desk-nav-label">Riwayat Audit</span>
           </button>
           <button onclick="switchTab('settings')" id="desk-nav-settings" title="Pengaturan" aria-label="Pengaturan" class="desk-nav-btn rounded-full text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center whitespace-nowrap cursor-pointer">
-            <svg class="desk-nav-icon w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <svg class="desk-nav-icon w-[18px] h-[18px] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             <span class="desk-nav-label">Pengaturan</span>
           </button>
         </nav>
         
-        <!-- Right: Desktop Quick Action, Live Badge & Operator Profile -->
-        <div class="flex items-center space-x-1.5 sm:space-x-2 flex-shrink-0">
+        <!-- Right: Desktop Quick Action, Live Badge & Operator Profile (Uniform 40px Height & Comfortable Gaps) -->
+        <div class="flex items-center gap-1.5 sm:gap-2 md:gap-2.5 lg:gap-3 flex-shrink-0">
           <!-- Desktop Quick Scan Button -->
-          <button onclick="openScannerModal()" class="hidden md:inline-flex items-center px-3 lg:px-3.5 py-2 rounded-full text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-500/25 active:scale-95 transition space-x-1.5 whitespace-nowrap cursor-pointer">
+          <button onclick="openScannerModal()" class="hidden md:inline-flex items-center h-10 px-4 rounded-full text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-500/25 active:scale-95 transition space-x-2 whitespace-nowrap cursor-pointer">
             <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
             <span>Scan Unit</span>
           </button>
 
+          <!-- Subtle Vertical Separator on Desktop -->
+          <div class="hidden lg:block h-6 w-px bg-slate-200/80 flex-shrink-0"></div>
+
           <!-- Tombol Notifikasi Pengiriman Laporan Email (Header) -->
-          <button type="button" onclick="UI.openNotificationModal()" class="relative w-8 h-8 rounded-full bg-slate-100/90 hover:bg-blue-50 text-slate-600 hover:text-blue-600 border border-slate-200/80 flex items-center justify-center transition active:scale-95 cursor-pointer flex-shrink-0" title="Notifikasi Pengiriman Laporan Email" aria-label="Notifikasi Pengiriman Laporan">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          <button type="button" onclick="UI.openNotificationModal()" class="relative w-8 h-8 md:w-10 md:h-10 rounded-full bg-slate-100/90 hover:bg-blue-50 text-slate-600 hover:text-blue-600 border border-slate-200/80 flex items-center justify-center transition active:scale-95 cursor-pointer flex-shrink-0" title="Notifikasi Pengiriman Laporan Email" aria-label="Notifikasi Pengiriman Laporan">
+            <svg class="w-4 h-4 md:w-[18px] md:h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
             <!-- Red Badge Dot Indicator (Header) -->
             <span id="headerNotifBadgeDot" class="w-2.5 h-2.5 bg-rose-500 rounded-full border-2 border-white absolute -top-0.5 -right-0.5 animate-pulse hidden"></span>
           </button>
 
           <!-- Role Indicator Pill Badge (Admin vs User Cabang) -->
-          <div id="headerRoleBadgeBtn" onclick="switchTab('settings')" class="h-8 inline-flex items-center space-x-1 sm:space-x-1.5 px-2.5 rounded-full text-[10px] sm:text-[11px] font-black shadow-2xs border bg-blue-50 text-blue-700 border-blue-200 flex-shrink-0 select-none cursor-pointer hover:opacity-90 active:scale-95 transition" title="Profil Akun & Pengaturan">
+          <div id="headerRoleBadgeBtn" onclick="switchTab('settings')" class="h-8 md:h-10 inline-flex items-center space-x-1 sm:space-x-1.5 px-2.5 md:px-3.5 rounded-full text-[10px] sm:text-[11px] md:text-xs font-black shadow-2xs border bg-blue-50 text-blue-700 border-blue-200 flex-shrink-0 select-none cursor-pointer hover:opacity-90 active:scale-95 transition" title="Profil Akun & Pengaturan">
             <span id="headerRoleBadgeIcon">🛡️</span>
             <span id="headerRoleBadgeText"><span class="font-bold">Admin</span><span class="hidden sm:inline font-semibold"> (Semua)</span></span>
           </div>
 
           <!-- Profile Avatar & Dropdown Chevron -->
-          <button onclick="switchTab('settings')" class="h-8 relative flex items-center p-0.5 sm:pl-0.5 sm:pr-2 bg-slate-50/90 hover:bg-slate-100 rounded-full border border-slate-200/80 transition active:scale-95 cursor-pointer flex-shrink-0" aria-label="Pengaturan Profil">
-            <div class="w-7 h-7 rounded-full bg-slate-100 overflow-hidden border border-slate-200 flex-shrink-0">
+          <button onclick="switchTab('settings')" class="h-8 md:h-10 relative flex items-center p-0.5 sm:pl-1 sm:pr-2.5 md:pr-3 bg-slate-50/90 hover:bg-slate-100 rounded-full border border-slate-200/80 transition active:scale-95 cursor-pointer flex-shrink-0" aria-label="Pengaturan Profil">
+            <div class="w-7 h-7 md:w-8 md:h-8 rounded-full bg-slate-100 overflow-hidden border border-slate-200 flex-shrink-0">
               <img id="headerAvatarImg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Avatar" class="w-full h-full object-cover">
             </div>
-            <div class="hidden xl:block text-left ml-2 mr-1 max-w-[140px] 2xl:max-w-[190px]">
+            <div class="hidden xl:block text-left ml-2.5 mr-1.5 max-w-[145px] 2xl:max-w-[195px]">
               <span id="headerOperatorName" class="text-xs font-bold text-slate-800 block leading-tight truncate">Andi Pratama</span>
-              <span id="headerOperatorRole" class="text-[10px] text-slate-400 block leading-none truncate">Staff Operasional</span>
+              <span id="headerOperatorRole" class="text-[10px] text-slate-400 block leading-none mt-0.5 truncate">Staff Operasional</span>
             </div>
-            <svg class="hidden sm:block w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-400 ml-0.5 sm:ml-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+            <svg class="hidden sm:block w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-400 ml-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
           </button>
         </div>
       </div>
