@@ -170,20 +170,71 @@ body::before {
   background-color: #2563EB;
 }
 
-/* Desktop Header Navigation Button States (Zero Layout Shift) */
+/* Desktop Header Navigation: Circular Inactive Icons -> Animated Expandable Pill on Active */
 .desk-nav-btn {
-  border: 1px solid transparent;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(226, 232, 240, 0.75);
+  background-color: rgba(255, 255, 255, 0.72);
   font-weight: 700 !important;
   white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    padding 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.16s ease;
+}
+
+.desk-nav-btn:hover:not(.active) {
+  background-color: #FFFFFF;
+  border-color: #CBD5E1;
+  color: #0F172A;
+  box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.08);
+  transform: translateY(-1px);
+}
+
+.desk-nav-btn:active {
+  transform: scale(0.94);
+}
+
+.desk-nav-btn .desk-nav-icon {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.desk-nav-btn .desk-nav-label {
+  display: inline-block;
+  max-width: 0;
+  opacity: 0;
+  margin-left: 0;
+  overflow: hidden;
+  vertical-align: middle;
+  transition:
+    max-width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease,
+    margin-left 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .desk-nav-btn.active {
+  padding: 0 14px;
   background-color: #EFF6FF !important;
   color: #2563EB !important;
   border-color: #BFDBFE !important;
   font-weight: 700 !important;
-  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.08);
+  box-shadow: 0 2px 8px -2px rgba(37, 99, 235, 0.18);
+}
+
+.desk-nav-btn.active .desk-nav-icon {
+  transform: scale(1.06);
+}
+
+.desk-nav-btn.active .desk-nav-label {
+  max-width: 140px;
+  opacity: 1;
+  margin-left: 6px;
 }
 
 /* --------------------------------------------------------------------------

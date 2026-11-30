@@ -1,12 +1,12 @@
 {
-  "name": "Stockyard - Astra Daihatsu DSO Lampung",
-  "short_name": "Stockyard",
+  "name": "Management StockYard",
+  "short_name": "StockYard",
   "description": "Sistem Manajemen & Pelacakan Logistik Stockyard Kendaraan Astra Daihatsu DSO Lampung",
   "id": "management-stockyard-dso-lampung",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "theme_color": "#00205B",
   "background_color": "#F8FAFC",
   "lang": "id",
@@ -17,20 +17,20 @@
   ],
   "icons": [
     {
-      "src": "assets/icons/icon-apk.png",
+      "src": "assets/icons/icon-apk.png?v=20261130-01",
       "sizes": "any",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/icons/icon-apk.png",
+      "src": "assets/icons/icon-apk.png?v=20261130-01",
       "sizes": "any",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "assets/icons/icon-apk.png",
-      "sizes": "192x192 512x512 1254x1254",
+      "src": "assets/icons/icon-apk.png?v=20261130-01",
+      "sizes": "192x192 512x512 1024x1024",
       "type": "image/png",
       "purpose": "any maskable"
     }
