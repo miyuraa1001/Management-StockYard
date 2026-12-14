@@ -9,7 +9,7 @@
  * 4. Otomatis membersihkan cache versi lama saat pembaruan dideploy
  */
 
-const CACHE_NAME = 'stockyard-pwa-v1.9.3';
+const CACHE_NAME = 'stockyard-pwa-v1.9.4';
 
 // Daftar aset inti App Shell untuk pre-caching
 const STATIC_ASSETS = [
@@ -27,6 +27,8 @@ const STATIC_ASSETS = [
   './assets/images/daihatsu-logo.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
+  './assets/icons/icon-rounded-192.png',
+  './assets/icons/icon-rounded-512.png',
   './assets/icons/badge-icon.png'
 ];
 

@@ -2,7 +2,7 @@
   "name": "Management StockYard",
   "short_name": "StockYard",
   "description": "Sistem Manajemen & Pelacakan Logistik Stockyard Kendaraan Astra Daihatsu DSO Lampung",
-  "id": "management-stockyard-dso-lampung-v2",
+  "id": "management-stockyard-dso-lampung-v3",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -17,13 +17,13 @@
   ],
   "icons": [
     {
-      "src": "/assets/icons/icon-192.png?v=20261214",
+      "src": "/assets/icons/icon-rounded-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/icons/icon-512.png?v=20261214",
+      "src": "/assets/icons/icon-rounded-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
