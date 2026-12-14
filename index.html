@@ -74,7 +74,7 @@
   <div class="w-full h-[100dvh] relative overflow-hidden flex flex-col">
     
     <!-- Top Header Bar (Sticky Glass Mobile Header & Floating Glass Desktop Header) -->
-    <header class="w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_12px_-3px_rgba(15,23,42,0.05)] md:bg-transparent md:backdrop-blur-none md:border-b-0 md:shadow-none md:px-6 lg:px-8 md:pt-3 md:pb-1 sticky top-0 z-30 flex-shrink-0 pt-safe">
+    <header class="w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_2px_12px_-3px_rgba(15,23,42,0.05)] md:bg-transparent md:backdrop-blur-none md:border-b-0 md:shadow-none md:px-6 lg:px-8 md:pt-2.5 md:pb-0 sticky top-0 z-30 flex-shrink-0 pt-safe">
       <div class="max-w-[1440px] mx-auto w-full px-3.5 sm:px-5 md:px-5 lg:px-6 py-2.5 md:py-3 md:rounded-[22px] md:bg-white md:border md:border-slate-200/90 md:shadow-[0_12px_32px_-8px_rgba(15,23,42,0.14),0_4px_12px_-4px_rgba(37,99,235,0.08)] md:ring-1 md:ring-slate-900/[0.05] flex items-center justify-between gap-2.5 md:gap-4 lg:gap-6">
         <!-- Left: Logo, Divider & Branch Info (Never Truncated on Desktop) -->
         <div class="flex items-center space-x-2.5 sm:space-x-3 md:space-x-3.5 min-w-0 md:flex-shrink-0">
@@ -172,12 +172,12 @@
     </div>
 
     <!-- Main Scrollable Area -->
-    <main id="appMainViewport" class="flex-1 min-h-0 overflow-y-auto max-md:hide-scrollbar custom-scrollbar smooth-scroll pb-28 md:pb-12 pt-3 md:pt-4 px-3.5 sm:px-5 md:px-6 lg:px-8">
+    <main id="appMainViewport" class="flex-1 min-h-0 overflow-y-auto max-md:hide-scrollbar custom-scrollbar smooth-scroll pb-24 md:pb-8 pt-2.5 md:pt-3 px-3 sm:px-5 md:px-6 lg:px-8">
       
       <!-- ======================================================== -->
       <!-- SECTION 1: DASHBOARD (BERANDA) -->
       <!-- ======================================================== -->
-      <section id="viewDashboard" class="max-w-[1440px] mx-auto w-full space-y-4 md:space-y-5">
+      <section id="viewDashboard" class="max-w-[1440px] mx-auto w-full [&:not(.hidden)]:flex flex-col gap-3.5 md:gap-4">
         
         <!-- Banner Notifikasi Sistem Android (Muncul Hanya Jika Izin Notifikasi Belum Diaktifkan di HP) -->
         <div id="androidNotifPermissionBanner" class="hidden rounded-2xl bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 p-3.5 sm:p-4 text-white shadow-md border border-blue-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-fade-in">
@@ -1048,7 +1048,7 @@
         </div>
 
         <!-- Clean Minimalist Copyright Footer -->
-        <footer class="pt-6 pb-2 text-center select-none w-full">
+        <footer class="pt-2 pb-1 text-center select-none w-full">
           <p class="text-[11px] text-slate-400 font-medium tracking-normal">
             &copy; 2026 PT Astra International Tbk &ndash; Daihatsu DSO Lampung. All rights reserved.
           </p>
@@ -1059,7 +1059,7 @@
       <!-- ======================================================== -->
       <!-- SECTION 2: INVENTORY & KATALOG 13 MODEL (STOK UNIT) -->
       <!-- ======================================================== -->
-      <section id="viewInventory" class="hidden max-w-[1440px] mx-auto w-full space-y-3.5 md:space-y-4">
+      <section id="viewInventory" class="hidden max-w-[1440px] mx-auto w-full [&:not(.hidden)]:flex flex-col gap-3 md:gap-4">
         
         <!-- View Mode Floating Pill Switcher (Opsi A: Centered Floating Pill on Desktop, Full-Width on Mobile) -->
         <div id="invViewModeSwitcherCard" class="flex justify-center w-full">
@@ -1207,7 +1207,7 @@
         </div>
 
         <!-- Clean Minimalist Copyright Footer -->
-        <footer class="pt-6 pb-2 text-center select-none w-full">
+        <footer class="pt-2 pb-1 text-center select-none w-full">
           <p class="text-[11px] text-slate-400 font-medium tracking-normal">
             &copy; 2026 PT Astra International Tbk &ndash; Daihatsu DSO Lampung. All rights reserved.
           </p>
@@ -1217,7 +1217,7 @@
       <!-- ======================================================== -->
       <!-- SECTION 2.5: MODEL DETAIL & MUTASI RIWAYAT (PER MODEL) -->
       <!-- ======================================================== -->
-      <section id="viewModelDetail" class="hidden max-w-[1440px] mx-auto w-full space-y-3.5 md:space-y-4">
+      <section id="viewModelDetail" class="hidden max-w-[1440px] mx-auto w-full [&:not(.hidden)]:flex flex-col gap-3 md:gap-4">
         
         <!-- Header Card Detail Model -->
         <div class="relative z-30 bg-white/95 rounded-[24px] md:rounded-[28px] p-4 sm:p-5 border border-white shadow-saas-card space-y-4">
@@ -1420,7 +1420,7 @@
         </div>
 
         <!-- Clean Minimalist Copyright Footer -->
-        <footer class="pt-6 pb-2 text-center select-none w-full">
+        <footer class="pt-2 pb-1 text-center select-none w-full">
           <p class="text-[11px] text-slate-400 font-medium tracking-normal">
             &copy; 2026 PT Astra International Tbk &ndash; Daihatsu DSO Lampung. All rights reserved.
           </p>
@@ -1430,7 +1430,7 @@
       <!-- ======================================================== -->
       <!-- SECTION 3: HISTORY (RIWAYAT AUDIT & SERAH TERIMA - TABEL) -->
       <!-- ======================================================== -->
-      <section id="viewHistory" class="hidden max-w-[1440px] mx-auto w-full space-y-3.5 md:space-y-4">
+      <section id="viewHistory" class="hidden max-w-[1440px] mx-auto w-full [&:not(.hidden)]:flex flex-col gap-3 md:gap-4">
         
         <!-- Unified Header & Filter Control Card (relative z-30 so Dropdown Popovers Float Above Table) -->
         <div class="relative z-30 bg-white/95 rounded-[24px] md:rounded-[28px] p-3.5 sm:p-5 border border-white shadow-saas-card space-y-3.5">
@@ -1600,7 +1600,7 @@
         </div>
 
         <!-- Clean Minimalist Copyright Footer -->
-        <footer class="pt-6 pb-2 text-center select-none w-full">
+        <footer class="pt-2 pb-1 text-center select-none w-full">
           <p class="text-[11px] text-slate-400 font-medium tracking-normal">
             &copy; 2026 PT Astra International Tbk &ndash; Daihatsu DSO Lampung. All rights reserved.
           </p>
@@ -1610,12 +1610,12 @@
       <!-- ======================================================== -->
       <!-- SECTION 4: SETTINGS (PENGATURAN & PROFIL OPERATOR) -->
       <!-- ======================================================== -->
-      <section id="viewSettings" class="hidden max-w-5xl mx-auto w-full space-y-4 md:space-y-5">
+      <section id="viewSettings" class="hidden max-w-5xl mx-auto w-full">
         
         <!-- ======================================================== -->
         <!-- VIEW A: PENGATURAN UTAMA (SINGLE-COLUMN STACKED LAYOUT) -->
         <!-- ======================================================== -->
-        <div id="settingsMainView" class="w-full space-y-4 sm:space-y-5">
+        <div id="settingsMainView" class="w-full [&:not(.hidden)]:flex flex-col gap-3.5 sm:gap-4">
           <!-- Settings Top Bar Header (Wrapped in Clean White Card) -->
           <div class="bg-white rounded-[24px] sm:rounded-[26px] p-4 sm:p-5 border border-slate-200/70 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div class="flex items-start sm:items-center space-x-3 min-w-0">
@@ -2062,7 +2062,7 @@
           </div>
 
           <!-- Clean Minimalist Copyright Footer -->
-          <footer class="pt-4 pb-2 text-center select-none w-full">
+          <footer class="pt-2 pb-1 text-center select-none w-full">
             <p class="text-[11px] text-slate-400 font-medium tracking-normal">
               &copy; 2026 PT Astra International Tbk &ndash; Daihatsu DSO Lampung. All rights reserved.
             </p>
@@ -3676,7 +3676,7 @@
   <script src="assets/js/api.js?v=20261124-02"></script>
   <script src="assets/js/notification.js?v=20261214-01"></script>
   <script src="assets/js/scanner.js?v=20261124-02"></script>
-  <script src="assets/js/ui.js?v=20261214-02"></script>
+  <script src="assets/js/ui.js?v=20261214-03"></script>
   <script src="assets/js/app.js?v=20261124-02"></script>
 
   <!-- ======================================================== -->

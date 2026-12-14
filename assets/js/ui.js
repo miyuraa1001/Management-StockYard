@@ -1355,7 +1355,7 @@ const UI = {
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-blue-600 text-white shadow-2xs">${kanban.departures.length}</span>
             </div>
 
-            <div class="space-y-3 flex-1 overflow-y-auto pr-1.5 custom-scrollbar min-h-0 lg:min-h-[520px] max-h-[700px]">
+            <div class="space-y-3 flex-1 overflow-y-auto pr-1.5 custom-scrollbar min-h-0 lg:min-h-[260px] max-h-[680px]">
               ${kanban.departures.length === 0 ? `
                 <div class="text-center py-16 px-4 bg-white/70 rounded-2xl border border-dashed border-slate-200 text-slate-400 text-xs space-y-1.5 my-auto">
                   <div class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2 shadow-2xs">
@@ -1432,7 +1432,7 @@ const UI = {
             </div>
 
             <!-- List Cards Column 2 (Flight Ticket / Boarding Pass Style) -->
-            <div class="space-y-3 flex-1 overflow-y-auto pr-1.5 custom-scrollbar min-h-0 lg:min-h-[520px] max-h-[700px]">
+            <div class="space-y-3 flex-1 overflow-y-auto pr-1.5 custom-scrollbar min-h-0 lg:min-h-[260px] max-h-[680px]">
               ${kanban.inTransit.length === 0 ? `
                 <div class="text-center py-16 px-4 bg-white/85 rounded-2xl border border-dashed border-amber-300 text-amber-900 text-xs space-y-1.5 my-auto">
                   <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-2 shadow-2xs">
@@ -1570,7 +1570,7 @@ const UI = {
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-600 text-white shadow-2xs">${kanban.delivered.length}</span>
             </div>
 
-            <div class="space-y-3 flex-1 overflow-y-auto pr-1.5 custom-scrollbar min-h-0 lg:min-h-[520px] max-h-[700px]">
+            <div class="space-y-3 flex-1 overflow-y-auto pr-1.5 custom-scrollbar min-h-0 lg:min-h-[260px] max-h-[680px]">
               ${kanban.delivered.length === 0 ? `
                 <div class="text-center py-16 px-4 bg-white/70 rounded-2xl border border-dashed border-slate-200 text-slate-400 text-xs space-y-1.5 my-auto">
                   <div class="w-10 h-10 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2 shadow-2xs">
