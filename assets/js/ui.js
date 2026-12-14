@@ -1011,46 +1011,46 @@ const UI = {
       if (catalogView) catalogView.classList.add('hidden');
       if (branchesView) branchesView.classList.remove('hidden');
 
-      // Inactive: Katalog Model (Teks abu-abu gelap dengan badge kontras tinggi, tidak hilang/ketimpa)
+      // Inactive: Katalog Model (Pil bersih dengan teks abu-abu gelap)
       if (tabCat) {
-        tabCat.className = 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-200/50 transition-all duration-150 cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap';
+        tabCat.className = 'px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100/90 transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap';
       }
       if (catBadge) {
-        catBadge.className = 'px-1.5 py-0.5 rounded text-[9.5px] font-black bg-slate-200 text-slate-700 leading-none';
+        catBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-200/90 text-slate-700 leading-none';
       }
 
-      // Active: In-Transit (Biru solid dengan teks & ikon putih jelas)
+      // Active: In-Transit (Pil biru solid dengan teks & ikon putih jelas)
       if (tabBranch) {
-        tabBranch.className = 'px-3.5 py-2 rounded-lg text-xs font-black bg-blue-600 text-white shadow-xs transition-all duration-150 cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap';
+        tabBranch.className = 'px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-black bg-blue-600 text-white shadow-sm shadow-blue-600/25 transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap';
       }
       if (tabBranchIcon) {
         tabBranchIcon.className = 'w-4 h-4 text-white flex-shrink-0 transition-colors';
       }
       if (tabTransitBadge) {
-        tabTransitBadge.className = 'px-1.5 py-0.5 rounded text-[9px] font-black bg-white/25 text-white leading-none';
+        tabTransitBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-white/25 text-white leading-none';
       }
       this.renderInventoryBranchesView();
     } else {
       if (catalogView) catalogView.classList.remove('hidden');
       if (branchesView) branchesView.classList.add('hidden');
 
-      // Active: Katalog Model (Biru solid dengan teks & badge putih jelas)
+      // Active: Katalog Model (Pil biru solid dengan teks & badge putih jelas)
       if (tabCat) {
-        tabCat.className = 'px-3.5 py-2 rounded-lg text-xs font-black bg-blue-600 text-white shadow-xs transition-all duration-150 cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap';
+        tabCat.className = 'px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-black bg-blue-600 text-white shadow-sm shadow-blue-600/25 transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap';
       }
       if (catBadge) {
-        catBadge.className = 'px-1.5 py-0.5 rounded text-[9.5px] font-black bg-white/25 text-white leading-none';
+        catBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-white/25 text-white leading-none';
       }
 
-      // Inactive: In-Transit (Teks abu-abu gelap dengan ikon oranye & badge transit OTW)
+      // Inactive: In-Transit (Pil bersih dengan ikon oranye & badge transit OTW)
       if (tabBranch) {
-        tabBranch.className = 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-200/50 transition-all duration-150 cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap';
+        tabBranch.className = 'px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100/90 transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap';
       }
       if (tabBranchIcon) {
         tabBranchIcon.className = 'w-4 h-4 text-amber-500 flex-shrink-0 transition-colors';
       }
       if (tabTransitBadge) {
-        tabTransitBadge.className = 'px-1.5 py-0.5 rounded text-[9px] font-black bg-amber-500 text-white animate-pulse leading-none';
+        tabTransitBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-white animate-pulse leading-none';
       }
       this.renderInventoryList();
     }
@@ -1228,7 +1228,7 @@ const UI = {
             <div class="flex items-center justify-between mb-1">
               <span class="text-[9px] sm:text-[10px] font-extrabold text-amber-700 uppercase tracking-wider">Sedang Di Jalan</span>
               <div class="w-7 h-7 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center ${kanban.metrics.totalInTransit > 0 ? 'animate-pulse' : ''}">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h2"/></svg>
               </div>
             </div>
             <div class="flex items-baseline space-x-1.5 mt-0.5">
@@ -1345,7 +1345,7 @@ const UI = {
             <div class="flex items-center justify-between pb-3 border-b border-slate-200/70 mb-3 flex-shrink-0">
               <div class="flex items-center space-x-2.5">
                 <div class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center flex-shrink-0 shadow-2xs">
-                  <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                  <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
                 </div>
                 <div>
                   <h4 class="text-xs sm:text-sm font-black text-slate-900 leading-tight">Pool Asal</h4>
@@ -1419,7 +1419,7 @@ const UI = {
             <div class="flex items-center justify-between pb-3 border-b border-amber-200/80 mb-3 flex-shrink-0">
               <div class="flex items-center space-x-2.5">
                 <div class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center flex-shrink-0 shadow-sm animate-pulse">
-                  <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                  <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h2"/></svg>
                 </div>
                 <div>
                   <h4 class="text-xs sm:text-sm font-black text-slate-900 leading-tight">Sedang Di Jalan (In-Transit)</h4>
@@ -1560,7 +1560,7 @@ const UI = {
             <div class="flex items-center justify-between pb-3 border-b border-slate-200/70 mb-3 flex-shrink-0">
               <div class="flex items-center space-x-2.5">
                 <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 shadow-2xs">
-                  <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                  <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
                 </div>
                 <div>
                   <h4 class="text-xs sm:text-sm font-black text-slate-900 leading-tight">Tiba di Tujuan</h4>
