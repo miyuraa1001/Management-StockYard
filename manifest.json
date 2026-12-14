@@ -2,7 +2,7 @@
   "name": "Management StockYard",
   "short_name": "StockYard",
   "description": "Sistem Manajemen & Pelacakan Logistik Stockyard Kendaraan Astra Daihatsu DSO Lampung",
-  "id": "management-stockyard-dso-lampung",
+  "id": "management-stockyard-dso-lampung-v2",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
