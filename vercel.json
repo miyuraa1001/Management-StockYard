@@ -3,12 +3,12 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/apple-touch-icon.png", "destination": "/assets/icons/icon-app-v2.png" },
-    { "source": "/apple-touch-icon-precomposed.png", "destination": "/assets/icons/icon-app-v2.png" },
-    { "source": "/apple-touch-icon-180x180.png", "destination": "/assets/icons/icon-app-v2.png" },
-    { "source": "/apple-touch-icon-152x152.png", "destination": "/assets/icons/icon-app-v2.png" },
-    { "source": "/apple-touch-icon-120x120.png", "destination": "/assets/icons/icon-app-v2.png" },
-    { "source": "/favicon.ico", "destination": "/assets/icons/icon-app-v2.png" }
+    { "source": "/apple-touch-icon.png", "destination": "/assets/icons/icon-apk.png" },
+    { "source": "/apple-touch-icon-precomposed.png", "destination": "/assets/icons/icon-apk.png" },
+    { "source": "/apple-touch-icon-180x180.png", "destination": "/assets/icons/icon-apk.png" },
+    { "source": "/apple-touch-icon-152x152.png", "destination": "/assets/icons/icon-apk.png" },
+    { "source": "/apple-touch-icon-120x120.png", "destination": "/assets/icons/icon-apk.png" },
+    { "source": "/favicon.ico", "destination": "/assets/icons/icon-apk.png" }
   ],
   "headers": [
     {
