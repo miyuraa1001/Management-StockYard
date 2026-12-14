@@ -3,8 +3,9 @@
 
 > **Klasifikasi:** Dokumen Resmi Spesifikasi Produk (PRD), Arsitektur Sistem, Katalog Fitur Menyeluruh & Direktori Kode Program  
 > **Sasaran Pembaca:** Manajemen Astra Daihatsu, Kepala Wilayah (DSO Lampung), Admin Head / Branch Manager (ADH/BM), Supervisor Logistik, Tim Security On-Duty Cabang (D660–D664), System Architect, & Tim Pengembang  
-> **Status Dokumen:** Siap Operasional (*Production-Ready Enterprise Edition — Versi 2.27 PRO Enterprise PWA v1.7.3 Terverifikasi Penuh*)  
+> **Status Dokumen:** Siap Operasional (*Production-Ready Enterprise Edition — Versi 2.27 PRO Enterprise PWA v1.9.3 Terverifikasi Penuh*)  
 > **Cakupan Wilayah:** Sentra Distribusi & Manajemen StockYard Area Lampung (DSO Lampung & 5 Cabang Resmi: D660, D661, D662, D663, D664 serta Rute Distribusi Luar Lampung)  
+> **Dokumen Pendamping Resmi:** [BLUEPRINT_PEMBUATAN_PROJEK.md](./BLUEPRINT_PEMBUATAN_PROJEK.md) (Panduan Pembangunan Dari Nol Sampai Live) & [LAPORAN_PKL_STOCKYARD.md](./LAPORAN_PKL_STOCKYARD.md) (Naskah Lengkap Laporan PKL Bab I–V)  
 
 ---
 
@@ -34,11 +35,33 @@ Sistem **Management StockYard (Astra Daihatsu DSO Lampung)** mentransformasi pro
    - **Notifikasi Spesifik Luar Lampung**:
      - *Kedatangan Unit*: Judul `🏁 Unit Tiba di [Kota/Tujuan]: [Model]` dengan body `VIN: ... • Tujuan: ...\nUnit resmi diterima & selesai diverifikasi (Validasi Admin DSO)`. Menghapus kerancuan label "Unit Masuk" untuk kendaraan yang telah sampai di luar Lampung.
      - *Keberangkatan Unit*: Judul `🚛 Pengiriman ke [Kota/Tujuan]: [Model]` dengan body rincian cabang asal dan status perjalanan.
-15. **Sistem Notifikasi Latar Belakang & Sinkronisasi Laporan Harian (PWA v1.7.3)**:
+15. **Sistem Notifikasi Latar Belakang & Sinkronisasi Laporan Harian (PWA v1.9.3)**:
    - **Solusi Notifikasi Rekap Harian Tanpa Batas 15 Menit**: Penghapusan pembatalan notifikasi sepihak (15 menit). Menggunakan sistem pelacak ID unik per laporan (`daihatsu_last_notified_report_id`) dan toleransi 24 jam penuh. Pengguna dijamin menerima notifikasi rekap harian jam 08:00 WIB kapan pun membuka aplikasi pada hari tersebut tanpa pernah terlewat.
    - **Toleransi Mutasi Latar Belakang 2 Jam**: Peningkatan jendela mutasi dari 15 menit ke 2 jam untuk mutasi yang terjadi saat aplikasi berada di latar belakang.
-   - **Pondasi Web Push & Background Sync Service Worker**: Service Worker (`sw.js`) dilengkapi event listener `push` untuk menyambut integrasi Google FCM dan `periodicsync` untuk sinkronisasi otomatis latar belakang.
+   - **Pondasi Web Push & Background Sync Service Worker**: Service Worker (`sw.js` `stockyard-pwa-v1.9.3`) dilengkapi event listener `push` untuk menyambut integrasi Google FCM dan `periodicsync` untuk sinkronisasi otomatis latar belakang.
    - **Sinkronisasi Latar Tanpa Hambatan Layar**: Penghapusan blokade `!document.hidden` sehingga timer tetap melakukan sinkronisasi saat aplikasi diminimalkan.
+16. **Desain Antarmuka Modern & Responsif Multi-Perangkat (Desktop & Mobile Polish — v2.27 PRO)**:
+   - **Floating Desktop Header Adaptif & Animasi Circular-to-Pill**: Header desktop mengambang (*floating solid white pill*) dengan ikon navigasi bulat (`40px × 40px`) yang melebar mulus menjadi pil biru saat aktif. Pada layar desktop sempit (`768px–1023px`), label secara otomatis diringkas (`StockYard / DSO Lampung`, tombol `Scan`, badge `Admin`) agar tidak pernah meluber keluar jalur navbar.
+   - **Mobile Header Ringkas Anti-Terpotong**: Pada layar smartphone (`< 768px`), judul otomatis diringkas menjadi `StockYard • DSO Lampung` dengan logo Daihatsu proporsional.
+   - **Inventory Floating Pill Switch & Ikon Truk Pengiriman**: Penggantian bar switch penuh menjadi pil mengambang terpusat (*Katalog Model* ↔ *In-Transit*) dengan ikon truk pengiriman (*Delivery Truck SVG*) yang representatif.
+   - **Pengaturan 1-Kolom Terstruktur (8 Bagian Berurutan)**: Susunan halaman Pengaturan yang rapi dan terpusat (`max-w-5xl`) dari atas ke bawah: (1) Kartu Header Pengaturan, (2) Kartu Hero Info User, (3) Pasang Aplikasi HP & Desktop PC, (4) Otomatisasi Laporan, (5) Durasi Perjalanan Antar Cabang (Admin), (6) Notifikasi Sistem Android, (7) Status Koneksi Cloud & Database (Admin), dan (8) Keamanan Sesi Petugas / Logout.
+   - **Audit Spasi Anti-Phantom-Gap**: Seluruh kontainer halaman menggunakan `[&:not(.hidden)]:flex flex-col gap-*` menggantikan `space-y-*` untuk menghilangkan celah kosong tak terlihat dari elemen tersembunyi (seperti banner izin notifikasi).
+   - **Ikon PWA Full-Bleed Lintas Platform (Android, iOS, & Windows Desktop)**: Ikon `icon-192.png` dan `icon-512.png` berformat PNG murni *full-bleed* tanpa sudut putih, dilengkapi rewrite `/apple-touch-icon*.png` di `vercel.json` untuk iOS Safari, cache-busting `?v=20261214`, serta rotasi `manifest.id` (`management-stockyard-dso-lampung-v2`) agar shortcut Desktop Windows selalu menampilkan ikon bersih.
+
+---
+
+## 1.3 Peta Lengkap Menu & Fitur Aplikasi (Menu-by-Menu Functional Catalog)
+
+| No | Menu / Modul | Sub-Menu / Komponen | Fungsi Utama & Penjelasan Detail | Hak Akses |
+| :---: | :--- | :--- | :--- | :---: |
+| **0** | **Portal Login Enterprise** | Pemilih Cabang Cepat & Input Manual | Autentikasi akun resmi (`DSO LAMPUNG`, `D660`–`D664`) ke server Apps Script tanpa password hardcoded, fitur *Ingat Saya*, toggle tampilkan sandi, dan kunci otomatis 60 detik setelah 3x gagal (*anti brute-force*). | Semua |
+| **1** | **Header & Navigasi Global** | Floating Desktop Navbar & Bottom Mobile Nav | Logo Daihatsu + Identitas Cabang, menu navigasi animasi (*Dashboard, Inventory, Riwayat Audit, Pengaturan*), tombol cepat **Scan Unit**, Lonceng Notifikasi Laporan Email (dengan titik indikator merah), Badge Peran (`Admin` / `D66x`), dan Avatar Profil. | Semua |
+| **2** | **Dashboard (Beranda)** | Hero Carousel 13 Model, Filter Periode, 4 KPI Strip, Grafik Donat Interaktif, Status Yard, & Aktivitas Terbaru | Menampilkan carousel visual 13 lini kendaraan Daihatsu lengkap dengan stok/masuk/keluar live; filter cepat (*Hari Ini, Bulan Ini, Semua, Kustom*) + filter cabang; 4 kartu KPI (*Total Stok, Unit Masuk, Unit Keluar, Status Pool*); grafik donat distribusi model yang bisa digeser/sentuh (*touch glide*) dengan kartu preview mobil dinamis; indikator okupansi kapasitas 120 slot yard; serta daftar aktivitas mutasi terbaru. | Semua (Security: Cabang Sendiri) |
+| **3A** | **Inventory — Katalog Model** | Floating Pill Switch + Grid 13 Model + Filter Status/Cabang + Pencarian | Menampilkan katalog 13 model resmi Daihatsu dengan foto HD, badge kategori, jumlah stok fisik di yard, total masuk, total keluar, dan filter status (*Semua, Tersedia, Kosong*). Klik kartu membuka **Halaman Detail Model** berisi tabel audit lengkap khusus model tersebut. | Semua |
+| **3B** | **Inventory — Radar Logistik & In-Transit** | 4 KPI Radar, Peta Pool 5 Cabang, & 3-Kolom Kanban Simetris + Drawer Stok Fisik | Memantau pergerakan unit antar-cabang (OKK) dan pengiriman **Luar Lampung** secara real-time dalam 3 kolom Kanban sejajar: **Pool Asal**, **Sedang Di Jalan (In-Transit)** dengan timer perjalanan live & indikator SLA (*On-Track* vs *Terlambat*), dan **Tiba di Tujuan**. Dilengkapi tombol *Konfirmasi Unit Tiba* (untuk cabang tujuan) dan *Validasi Selesai* via Modal Astra Daihatsu (untuk pengiriman Luar Lampung), serta Drawer Tabel Stok Fisik Anti-Wrap (`min-w-[880px]`). | Khusus Admin DSO |
+| **4** | **Modal Scanner & Input Mutasi** | Dual-Engine Kamera (ZXing + Tesseract OCR), Form Mutasi, & Upload Foto Bukti | Memindai barcode stiker kaca & membaca teks VIN/Nomor Mesin otomatis dengan filter cerdas (`smartFilterBarcodes` berawalan `MHK...`), senter/torch kamera, suara bip 1760Hz, alarm anti-duplikat multi-sensor, pilihan dokumen (**SPPDC, BSTKB, OKK**), arah mutasi (**Unit Masuk / Keluar**), cabang asal & tujuan (termasuk input bebas **Luar Lampung** + SLA kustom), pemilihan model/warna via Bottom Sheet Picker, serta pengambilan/kompresi otomatis Foto Fisik Unit & Foto Dokumen ke Google Drive. | Semua |
+| **5** | **Riwayat Audit & Ekspor** | Filter Multi-Kriteria, Tab Semua/Masuk/Keluar, Tabel 10 Kolom, & Ekspor PDF/Excel | Menyajikan log audit lengkap seluruh mutasi dengan pencarian cepat (VIN, Mesin, Model, PIC, Catatan), filter Tanggal/Bulan/Tahun/Cabang, thumbnail foto unit & dokumen yang bisa diperbesar (*Lightbox*), lencana cabang asal ➔ tujuan, serta tombol **Ekspor PDF** (`jsPDF` + `AutoTable`) dan **Ekspor Excel (.xlsx)** (`ExcelJS`) berkop resmi Astra Daihatsu lengkap dengan foto tersemat dan kolom tanda tangan Security & ADH/BM. | Semua (Security: Cabang Sendiri) |
+| **6** | **Pengaturan (Settings)** | 8 Kartu 1-Kolom Terpusat & Sub-Halaman Edit Profil | (1) Header Pengaturan; (2) Kartu Hero Profil & Edit Profil (nama + upload foto terkompresi 500px yang otomatis menghapus foto lama di Drive); (3) **Pasang Aplikasi (PWA)** untuk HP Android/iOS & Desktop PC/Laptop; (4) **Otomatisasi Laporan** (Jadwal Jam Analog & Multi-Email Chips per cabang — *Admin Only*); (5) **Durasi Perjalanan SLA Rute Antar-Cabang** (*Admin Only*); (6) **Notifikasi Sistem Android** (Izin Notifikasi & Uji Notifikasi); (7) **Status Koneksi Cloud & Database** (*Admin Only*); dan (8) **Keamanan Sesi Petugas & Logout**. | Sesuai RBAC |
 
 ---
 
@@ -85,7 +108,7 @@ Sistem menerapkan prinsip **Role-Based Access Control (RBAC)** dan prinsip **Lea
 │    (Petugas Security On-Duty per Cabang) │ • D661 - Soekarno Hatta                     │
 │                                          │ • D662 - Bandar Jaya                        │
 │                                          │ • D663 - Lampung Utara                      │
-│                                          │ • D664 - Tulang Bawang                      │
+│                                          │ • D664 - Lampung Timur                      │
 │                                          │ • Terbatas HANYA pada data cabang sendiri   │
 │                                          │ • Universal login tanpa NPK perorangan      │
 │                                          │ • Menerima rekap email eksklusif cabangnya  │
