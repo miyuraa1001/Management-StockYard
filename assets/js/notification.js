@@ -177,7 +177,7 @@ const NotificationService = {
 
     const notifOptions = {
       body: options.body || '',
-      icon: options.icon || './assets/icons/icon-apk.png',
+      icon: options.icon || './assets/icons/icon_apk.jpg',
       badge: options.badge || './assets/icons/badge-icon.png',
       image: options.image || undefined,
       tag: options.tag || 'daihatsu-alert-' + Date.now(),
@@ -216,7 +216,7 @@ const NotificationService = {
    * Fallback: Icon APK Stockyard
    */
   resolveUnitPhoto(record, modelName) {
-    if (!record) return './assets/icons/icon-apk.png';
+    if (!record) return './assets/icons/icon_apk.jpg';
     const isClean = (url) => {
       if (!url || typeof url !== 'string') return false;
       const s = url.trim();
@@ -246,7 +246,7 @@ const NotificationService = {
     }
 
     // 3. Fallback terakhir: Icon aplikasi APK
-    return './assets/icons/icon-apk.png';
+    return './assets/icons/icon_apk.jpg';
   },
 
   /**
@@ -543,7 +543,7 @@ const NotificationService = {
 
     this.show(title, {
       body: body,
-      icon: './assets/icons/icon-apk.png',
+      icon: './assets/icons/icon_apk.jpg',
       badge: './assets/icons/badge-icon.png',
       tag: `report-${reportLog.id || Date.now()}`,
       tab: 'settings',

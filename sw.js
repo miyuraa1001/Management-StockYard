@@ -9,7 +9,7 @@
  * 4. Otomatis membersihkan cache versi lama saat pembaruan dideploy
  */
 
-const CACHE_NAME = 'stockyard-pwa-v1.8.7';
+const CACHE_NAME = 'stockyard-pwa-v1.8.8';
 
 // Daftar aset inti App Shell untuk pre-caching
 const STATIC_ASSETS = [
@@ -25,7 +25,7 @@ const STATIC_ASSETS = [
   './assets/js/ui.js',
   './assets/js/app.js',
   './assets/images/daihatsu-logo.png',
-  './assets/icons/icon-apk.png',
+  './assets/icons/icon_apk.jpg',
   './assets/icons/badge-icon.png'
 ];
 
@@ -206,7 +206,7 @@ self.addEventListener('push', (event) => {
   const title = data.title || '🚘 Pembaruan Stockyard Daihatsu';
   const options = {
     body: data.body || 'Terdapat pergerakan mutasi atau laporan baru di Stockyard.',
-    icon: data.icon || './assets/icons/icon-apk.png',
+    icon: data.icon || './assets/icons/icon_apk.jpg',
     badge: './assets/icons/badge-icon.png',
     image: data.image || undefined,
     tag: data.tag || 'stockyard-push-' + Date.now(),
