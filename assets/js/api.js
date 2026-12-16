@@ -336,7 +336,7 @@ const ApiService = {
               fullDateStr: dateStr,
               unitPhoto: formatDriveThumb(item.unitPhoto),
               docPhoto: formatDriveThumb(item.docPhoto),
-              modelPhoto: item.modelPhoto || (typeof AppState !== 'undefined' && typeof AppState.findCatalogPhoto === 'function' ? AppState.findCatalogPhoto(normModel) : '')
+              modelPhoto: item.modelPhoto || (typeof AppState !== 'undefined' && typeof AppState.findCatalogPhoto === 'function' ? AppState.findCatalogPhoto(item.model || item.name || '') : '')
             };
           });
 
