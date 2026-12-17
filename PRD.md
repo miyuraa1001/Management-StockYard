@@ -10,11 +10,11 @@
 | **Nama Sistem** | Management StockYard (Astra Daihatsu DSO Lampung) |
 | **Unit Kerja / Instansi** | PT Astra International Tbk — Daihatsu Sales Operation (DSO) Area Lampung |
 | **Cakupan Wilayah** | Sentra DSO Lampung (`ALL`), 5 Cabang Resmi (`D660 - Ahmad Yani`, `D661 - Soekarno Hatta`, `D662 - Bandar Jaya`, `D663 - Lampung Utara`, `D664 - Lampung Timur`), & Pengiriman Eksternal (`Luar Lampung`) |
-| **Versi Aplikasi** | `v2.27 PRO Enterprise` (PWA Cache `stockyard-pwa-v1.9.4` • Manifest ID `management-stockyard-dso-lampung-v3`) |
+| **Versi Aplikasi** | `v2.27 PRO Enterprise` (PWA Cache `stockyard-pwa-v1.9.11` • Manifest ID `management-stockyard-dso-lampung-v3`) |
 | **Platform** | Progressive Web App (PWA) Cross-Platform: Mobile Android, iOS (Safari Home Screen), & Desktop PC/Laptop (Windows / macOS) |
 | **Arsitektur** | Three-Tier Serverless (Modular Vanilla JS + Tailwind CSS ➔ Vercel Reverse Proxy `/api/proxy` ➔ Google Apps Script + Google Sheets + Google Drive + Gmail API) |
-| **Status Dokumen** | **Final / Production-Ready** (Disusun 100% sesuai implementasi kode sumber aktual) |
-| **Dokumen Pendamping** | [BLUEPRINT.md](./BLUEPRINT.md) (Rekayasa Teknis End-to-End) & [LAPORAN_PKL_STOCKYARD.md](./LAPORAN_PKL_STOCKYARD.md) (Laporan PKL Bab I–V) |
+| **Status Dokumen** | **Final / Production-Ready** (Disusun 100% sesuai implementasi kode sumber aktual per 17 Desember 2026) |
+| **Dokumen Pendamping** | [BLUEPRINT.md](./BLUEPRINT.md) (Rekayasa Teknis End-to-End) & [LAPORAN_PKL.md](./LAPORAN_PKL.md) (Laporan PKL Bab I–V) |
 
 ---
 
@@ -132,8 +132,9 @@ flowchart LR
 > - **Catatan:** Pastikan data sensitif asli perusahaan disamarkan jika perlu.
 
 ### 5.2 Navigasi Global & Header Adaptif
-- **Desktop (`>= 768px`):** Menggunakan *Floating Solid White Pill Header* (`rounded-[22px]`) dengan logo resmi Daihatsu, menu navigasi tengah beranimasi **Circular-to-Pill** (`40px` lingkaran saat tidak aktif ➔ melebar mulus menjadi pil biru saat aktif), tombol cepat **Scan Unit**, Lonceng Notifikasi Email (dengan titik merah `#headerNotifBadgeDot`), Badge Peran, dan Avatar Profil. Pada jendela desktop sempit (`768px–1023px`), label diringkas otomatis (`StockYard`, `Scan`, `Admin`) agar tidak meluber.
-- **Mobile (`< 768px`):** Header atas ringkas (`StockYard • DSO Lampung`) + *Bottom Navigation Bar* dengan tombol tengah **FAB Scanner** beranimasi aura (`pulseAura`) dan dukungan gestur *Pull-to-Refresh*.
+- **Desktop (`>= 768px`):** Menggunakan *Floating Solid White Pill Header* (`rounded-[22px]`) dengan logo resmi Daihatsu, menu navigasi tengah seragam (**`Dashboard` · `Inventory` · `History` · `Settings`**) terisolasi dalam slot `flex-1` beranimasi **Circular-to-Pill** (`40px` lingkaran saat tidak aktif ➔ melebar mulus menjadi pil biru saat aktif), tombol cepat **Scan Unit**, Lonceng Notifikasi Email (dengan titik merah `#headerNotifBadgeDot`), Badge Peran, dan Avatar Profil berlebar tetap (*fixed-width*) agar tidak pernah bergeser atau terpotong saat berpindah menu. Pada jendela desktop sempit (`768px–1023px`), label diringkas otomatis (`StockYard`, `Scan`, `Admin`) agar tetap proporsional.
+- **Mobile (`< 768px`):** Header atas ringkas (`StockYard • DSO Lampung`) + *Bottom Navigation Bar* (`Dashboard`, `Inventory`, tombol tengah **FAB Scanner** beranimasi aura `pulseAura`, `History`, `Settings`) + dukungan gestur *Pull-to-Refresh*. Judul halaman otomatis menyesuaikan menjadi label ringkas (`Inventory`, `History`, `Settings`) pada layar mobile agar tidak terpotong, sementara pada desktop menampilkan judul lengkap.
+- **Transisi Tab 60fps (`UI.switchTab`):** Menggunakan animasi GPU `.tab-view-enter` (`0.22s`), penundaan render konten 1 frame (`requestAnimationFrame`), penghapusan render off-screen berlebih, visibilitas instan `.scroll-reveal`, serta *throttle* sinkronisasi jaringan (maksimal 1x per 15 detik) agar perpindahan antar menu berjalan instan tanpa jeda atau kedipan.
 
 > **[REMINDER SCREENSHOT — PIC: TIM UI]**
 > - **Nomor & Judul:** Gambar 5.2 Tampilan Floating Desktop Header & Animasi Navigasi Circular-to-Pill
@@ -184,6 +185,7 @@ flowchart LR
   9. **Cabang Tujuan Pengiriman** (muncul otomatis pada `Unit Keluar` OKK/SPPDC; menolak cabang tujuan = cabang asal; mendukung opsi **Luar Lampung** dengan input kota tujuan & preset SLA 1–4 Hari)
   10. Foto Fisik Unit & 11. Foto Dokumen (kamera langsung / galeri, kompresi otomatis Canvas)
   12. Catatan Kondisi Unit.
+- **Auto-Sync Data Unit Sebelumnya (`window.autoSyncUnitDataFromHistory`):** Saat petugas memindai ulang VIN atau No. Mesin unit yang sudah tercatat `Unit Masuk` lalu mengalihkan jenis mutasi ke **`Unit Keluar`** (atau sebaliknya saat menerima unit transit `OKK` ke **`Unit Masuk`**), sistem otomatis menyinkronkan **Model Kendaraan**, **Warna Mobil** (termasuk swatch warna), pasangan **VIN/No. Mesin** yang belum terbaca, serta **Cabang Asal** (khusus Admin) sesuai data riwayat sebelumnya sehingga mencegah kesalahan input manual dan ketidakcocokan data.
 - **Validasi Real-Time (`window.checkMutationFormCompleteness`):** Tombol *Simpan & Verifikasi* tetap `disabled` hingga seluruh kolom wajib terisi dan lolos cek anti-duplikat `AppState.evaluateMutationAllowed()`.
 
 > **[REMINDER SCREENSHOT — PIC: TIM UI]**
@@ -192,7 +194,7 @@ flowchart LR
 > - **Catatan:** Pastikan data sensitif asli perusahaan disamarkan jika perlu.
 
 ### 5.7 Menu Riwayat Audit & Ekspor Dokumen Resmi (`viewHistory`)
-- **Toolbar Filter & Pencarian:** Pencarian bebas (VIN, Mesin, Model, Cabang, PIC, Catatan), filter Tanggal/Bulan/Tahun/Cabang, serta tab segmen `Semua`, `Unit Masuk`, dan `Unit Keluar` dengan counter live.
+- **Toolbar Filter & Pencarian:** Subjudul menjelaskan cakupan audit lengkap (*"Rekapitulasi mutasi unit masuk/keluar, No. Rangka (VIN), petugas PIC, serta dokumen SPPDC, BSTKB, & OKK"*). Toolbar menggunakan proporsi grid adaptif `3 : 3 : 6` dengan 4 dropdown proporsional (`1fr : 1fr : 1fr : 1.35fr`) untuk **Tanggal**, **Bulan**, **Tahun**, dan **Semua Cabang** sehingga seluruh teks filter tampil utuh tanpa terpotong, disertai pencarian bebas dan tab segmen `Semua`, `Masuk`, dan `Keluar` dengan counter live.
 - **Tabel Audit 10 Kolom:** Menampilkan ID Mutasi, Waktu, Jenis Mutasi, Kendaraan & Warna, **Lencana Bertumpuk Cabang Asal ➔ Tujuan Pengiriman**, No. Rangka & Mesin, Petugas Lapangan, Catatan, Thumbnail Foto Unit & Dokumen (klik membuka *Image Lightbox*), dan Status `Valid`.
 - **Ekspor Resmi 1-Klik:**
   - **Ekspor PDF (`jsPDF` + `AutoTable`):** A4 Landscape berkop resmi PT Astra International Tbk — Daihatsu Sales Operation, 13 kolom lengkap, thumbnail foto dimuat via `/api/proxy?action=imageProxy`, baris total rekapitulasi, dan 2 blok tanda tangan (*Petugas Security* & *ADH/BM*).
@@ -229,9 +231,9 @@ Seluruh persistensi data operasional tersimpan secara terstruktur pada **5 Sheet
 | :---: | :--- | :---: | :--- | :--- |
 | **1** | `HistoryMutasi` | 17 Kolom | `ID_Mutasi` | Menyimpan seluruh log audit transaksi `Unit Masuk` & `Unit Keluar`, identitas VIN/Mesin, cabang asal & tujuan (termasuk Luar Lampung + SLA), petugas lapangan, jenis dokumen (`SPPDC`/`BSTKB`/`OKK`), serta tautan foto unit & dokumen di Google Drive. |
 | **2** | `Inventory` | 6 Kolom | `Catalog_ID` | Menyimpan rekapitulasi matematis stok 13 model resmi Daihatsu dengan pemisahan `Total_Masuk`, `Total_Keluar`, dan rumus otomatis `Stock_Yard = MAX(0, Masuk - Keluar)`. |
-| **3** | `UserPIC` | 8 Kolom | `ID_User` | Menyimpan daftar 6 akun operasional (`DSO LAMPUNG`, `D660`–`D664`), kata sandi yang diverifikasi di sisi server, jabatan RBAC, cabang penugasan, daftar multi-email target laporan per cabang (Kolom G), dan URL avatar profil. |
-| **4** | `SystemConfig` | 2 Kolom (Key-Value) | `Key` | Menyimpan konfigurasi global: `TARGET_EMAIL`, `AUTO_SCHEDULE_TEXT`, `DAILY_REPORT_HOUR`, `AUTO_EMAIL_ENABLED`, durasi SLA default per cabang (`TRANSIT_TIME_D660`–`D664`), serta matriks rute dinamis `TRANSIT_ROUTES_JSON`. |
-| **5** | `ReportLogs` | 7 Kolom | `Log_ID` | Mencatat riwayat eksekusi pengiriman email rekap harian otomatis/manual beserta statusnya (`SUCCESS`/`FAILED`) sebagai sumber notifikasi anti-miss 24 jam di aplikasi. |
+| **3** | `UserPIC` | 10 Kolom | `ID_User` | Menyimpan daftar 6 akun operasional (`DSO LAMPUNG`, `D660`–`D664`), kata sandi yang diverifikasi di sisi server, jabatan RBAC, cabang penugasan, daftar multi-email target laporan per cabang (Kolom G), URL avatar profil, status akun, dan timestamp login terakhir. |
+| **4** | `SystemConfig` | 3 Kolom (Key-Value-Desc) | `Parameter Key` | Menyimpan konfigurasi global: `TARGET_EMAIL`, `AUTO_SCHEDULE_TEXT`, `DAILY_REPORT_HOUR`, `AUTO_EMAIL_ENABLED`, durasi SLA default per cabang (`TRANSIT_TIME_D660`–`D664`), serta matriks rute dinamis `TRANSIT_ROUTES_JSON`. |
+| **5** | `ReportLogs` | 12 Kolom | `ID Laporan` | Mencatat riwayat eksekusi pengiriman email rekap harian otomatis/manual (waktu kirim, periode, target email, total unit/masuk/keluar, jumlah lampiran, status `SUCCESS`/`FAILED`, keterangan, dan cabang terkait) sebagai sumber notifikasi anti-miss 24 jam di aplikasi. |
 
 ---
 
@@ -243,11 +245,11 @@ Seluruh persistensi data operasional tersimpan secara terstruktur pada **5 Sheet
    - Header keamanan HTTP aktif di `vercel.json` (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `X-XSS-Protection`, `Referrer-Policy`).
    - Proteksi *anti brute-force* (lockout 60 detik setelah 3x gagal login) dan isolasi RBAC ketat.
 2. **Performa & Kapabilitas Offline (*Performance & Offline Cache*):**
-   - *Instant Boot* < 1 detik menggunakan cache `localStorage` + *App Shell Pre-Cache* Service Worker (`sw.js` `stockyard-pwa-v1.9.4`).
+   - *Instant Boot* < 1 detik menggunakan cache `localStorage` + *App Shell Pre-Cache* Service Worker (`sw.js` `stockyard-pwa-v1.9.11`) serta perpindahan tab 60fps tanpa kedipan.
    - Strategi *Stale-While-Revalidate* untuk aset statis, *Network-First* untuk HTML, dan *Network-Only* untuk endpoint API agar data stok selalu akurat.
    - Kompresi foto otomatis di sisi browser sebelum unggah sehingga ukuran payload tetap ringan di jaringan seluler lapangan.
 3. **Konkurensi & Integritas Data (*Reliability*):**
-   - Proteksi 5 lapis: Client Mutex (`_isSavingMutation`), Validasi *Last State* (`evaluateMutationAllowed`), Strict Form Guard, Deduplikasi `fetchInitialData`, dan *Server Atomic Lock* (`LockService.waitLock(15000)`).
+   - Proteksi 5 lapis: Client Mutex (`_isSavingMutation`), Validasi *Last State* (`evaluateMutationAllowed`), Strict Form Guard, Deduplikasi `fetchInitialData`, dan *Server Atomic Lock* (`LockService.getScriptLock().tryLock(15000)` + `finally { lock.releaseLock(); }` pada `kode.gs`).
 4. **Kompatibilitas & Responsivitas:**
    - Tampil optimal dari lebar `360px` (smartphone) hingga `1920px+` (desktop lebar) tanpa *horizontal overflow* maupun *phantom gap*.
    - Instalasi PWA native pada Android Chrome, iOS Safari (`apple-touch-icon` opaque via rewrite `vercel.json`), dan Windows Desktop (ikon `icon-rounded-*.png` transparan tanpa sudut putih).

@@ -118,12 +118,12 @@ Bandar Lampung, 2026
 - **Tabel 3.1** Perbandingan Sistem Berjalan (Konvensional) dan Sistem Usulan (Management StockYard PWA v2.27 PRO)
 - **Tabel 3.2** Spesifikasi Struktur Kolom Sheet `HistoryMutasi` (17 Kolom)
 - **Tabel 3.3** Spesifikasi Struktur Kolom Sheet `Inventory` (6 Kolom)
-- **Tabel 3.4** Spesifikasi Struktur Kolom Sheet `UserPIC` (8 Kolom)
+- **Tabel 3.4** Spesifikasi Struktur Kolom Sheet `UserPIC` (10 Kolom)
 - **Tabel 3.5** Spesifikasi Struktur Key-Value Sheet `SystemConfig`
-- **Tabel 3.6** Spesifikasi Struktur Kolom Sheet `ReportLogs` (7 Kolom)
+- **Tabel 3.6** Spesifikasi Struktur Kolom Sheet `ReportLogs` (12 Kolom)
 - **Tabel 3.7** Matriks Hak Akses Berjenjang (*Role-Based Access Control*)
 - **Tabel 4.1** Spesifikasi Lingkungan Pengembangan dan Teknologi Sistem
-- **Tabel 4.2** Hasil Pengujian Fungsional (*Black-Box Testing* — 18 Skenario)
+- **Tabel 4.2** Hasil Pengujian Fungsional (*Black-Box Testing* — 20 Skenario)
 - **Tabel 4.3** Evaluasi Perbandingan Kinerja Operasional Sebelum dan Sesudah Implementasi
 - **Tabel L.1** Rekap Checklist Gambar & Screenshot Laporan PKL (Lampiran 1)
 - **Tabel L.2** Daftar Akun Operasional Resmi dan Katalog 13 Model Daihatsu (Lampiran 2)
@@ -243,11 +243,11 @@ Sistem menggunakan **Vercel Serverless Reverse Proxy (`/api/proxy.js`)** untuk m
 | Aspek Evaluasi | Sistem Berjalan (Konvensional) | Sistem Usulan (Management StockYard PWA v2.27 PRO) |
 | :--- | :--- | :--- |
 | **Pencatatan VIN & No. Mesin** | Ditulis manual di buku log pos security lalu diketik ulang ke Excel; rawan salah baca `0`/`O` dan `1`/`I`. | **Dual Scanning Engine** (Hardware `BarcodeDetector` + ZXing + Tesseract OCR) dengan filter otomatis VIN 17 digit `MHK...`. |
-| **Validasi Duplikasi & Siklus Mutasi** | Baru terdeteksi saat *stock opname* akhir bulan sehingga memicu selisih stok. | **Validasi *Last State* Real-Time (`evaluateMutationAllowed`)** dengan alarm 440Hz, getar haptik, & kunci tombol submit seketika. |
+| **Validasi Duplikasi & Siklus Mutasi** | Baru terdeteksi saat *stock opname* akhir bulan sehingga memicu selisih stok. | **Validasi *Last State* Real-Time (`evaluateMutationAllowed`)** dengan alarm 440Hz, getar haptik, & **Auto-Sync Data Unit Keluar (`autoSyncUnitDataFromHistory`)** untuk mencegah ketidaksinkronan input. |
 | **Pelacakan Unit *In-Transit* & Luar Lampung** | Konfirmasi manual via telepon/WhatsApp antar cabang; tidak ada pengawasan SLA. | **Radar Logistik & Flight Board In-Transit (Kanban 3 Kolom)** + timer live, status SLA, & Modal Validasi Selesai Luar Lampung. |
 | **Pengarsipan Bukti Foto Audit** | Foto tersebar di galeri WhatsApp petugas; rawan terhapus dan sulit dicari saat audit. | **Terunggah & Terkompresi Otomatis ke Google Drive**, tertaut langsung dengan `ID_Mutasi`, VIN, & dokumen (`SPPDC/BSTKB/OKK`). |
 | **Pengendalian Akses (RBAC)** | File spreadsheet dapat diedit siapa saja tanpa pembatasan peran tegas. | **RBAC Terpusat (`AppState.isAdmin`)** memisahkan wewenang Admin DSO dan Security Cabang (`D660`–`D664`) + lockout 60 detik. |
-| **Proteksi Simpan Bersamaan** | Rawan data tertimpa (*lost update*) saat jam sibuk lintas cabang. | **Proteksi Konkurensi 5 Lapis** (Client Mutex `_isSavingMutation` + Server `LockService.waitLock(15000)`). |
+| **Proteksi Simpan Bersamaan** | Rawan data tertimpa (*lost update*) saat jam sibuk lintas cabang. | **Proteksi Konkurensi 5 Lapis** (Client Mutex `_isSavingMutation` + Server `LockService.getScriptLock().tryLock(15000)` pada `kode.gs`). |
 | **Laporan Harian & Ekspor Resmi** | Kompilasi manual 45–60 menit/hari; format antar cabang tidak seragam. | **Ekspor 1-Klik PDF & Excel (`.xlsx`) Berfoto** berkop Astra Daihatsu + **Otomasi Email Harian 08:00 WIB** terpartisi per cabang. |
 
 ## 3.2 Pemodelan Sistem
@@ -315,7 +315,7 @@ sequenceDiagram
     actor Petugas as Security / Admin
     participant App as Frontend PWA (app.js / api.js)
     participant Proxy as Vercel Proxy (/api/proxy.js)
-    participant GAS as Google Apps Script (Code.gs)
+    participant GAS as Google Apps Script (kode.gs)
     participant Cloud as Sheets, Drive & Gmail
 
     Petugas->>App: Klik "Simpan & Verifikasi"
@@ -324,7 +324,7 @@ sequenceDiagram
     App->>Proxy: POST /api/proxy (action: recordMutation, JSON + Base64 Foto)
     Proxy->>Proxy: Normalisasi action & Injeksi API_SECRET_TOKEN
     Proxy->>GAS: POST Web App URL (text/plain, redirect: follow)
-    GAS->>GAS: Validasi Token & LockService.waitLock(15000)
+    GAS->>GAS: Validasi Token & LockService.tryLock(15000)
     GAS->>Cloud: Upload Foto ke Drive, Append 17 Kolom HistoryMutasi & Update Inventory
     GAS->>Cloud: Kirim Email Notifikasi Realtime via Gmail API
     GAS->>GAS: LockService.releaseLock()
@@ -374,13 +374,14 @@ Basis data dirancang pada Google Spreadsheet Master dengan 5 tabel (sheet) yang 
 | E | `Total_Keluar` | Integer | `>= 0` | Akumulasi mutasi `Unit Keluar`. |
 | F | `Stock_Yard` | Integer | `=MAX(0, D2-E2)` | Stok bersih fisik unit di pool yard. |
 
-**Tabel 3.4 Spesifikasi Struktur Kolom Sheet `UserPIC` (8 Kolom)**
+**Tabel 3.4 Spesifikasi Struktur Kolom Sheet `UserPIC` (10 Kolom)**
 
 | Kolom | Nama Kolom | Tipe Data | Keterangan |
 | :---: | :--- | :--- | :--- |
 | A–C | `ID_User`, `Username`, `Password` | String | ID (`USR-001`–`006`), username (`DSO LAMPUNG`, `D660`–`D664`), & sandi verifikasi server. |
 | D–F | `Nama_Lengkap`, `Cabang`, `Jabatan` | String | Identitas profil & penentu peran RBAC (`ADMIN HEAD / BRANCH MANAGER` vs `SECURITY`). |
-| G–H | `Target_Email`, `Avatar_URL` | Text / URL | Multi-email penerima laporan per cabang & URL foto profil Google Drive. |
+| G–H | `TARGET_EMAIL`, `URL_Foto_Profil` | Text / URL | Multi-email penerima laporan per cabang & URL foto profil Google Drive. |
+| I–J | `Status_Akun`, `Terakhir_Login` | Enum / String | Status keaktifan akun (`Active`) & timestamp login terakhir otomatis (`WIB`). |
 
 **Tabel 3.5 Spesifikasi Struktur Key-Value Sheet `SystemConfig`**
 
@@ -389,12 +390,13 @@ Basis data dirancang pada Google Spreadsheet Master dengan 5 tabel (sheet) yang 
 | `TARGET_EMAIL`, `AUTO_SCHEDULE_TEXT`, `DAILY_REPORT_HOUR`, `AUTO_EMAIL_ENABLED`, `REPORT_DOCUMENT_TYPE` | String / Integer / Boolean | Pengaturan email master, jam kirim otomatis 08:00 WIB, & sakelar *Daily Digest*. |
 | `TRANSIT_TIME_DEFAULT`, `TRANSIT_TIME_D660` s/d `D664`, `TRANSIT_ROUTES_JSON` | Integer (Menit) / JSON Array | Parameter standar SLA durasi perjalanan & matriks rute dinamis antar-cabang. |
 
-**Tabel 3.6 Spesifikasi Struktur Kolom Sheet `ReportLogs` (7 Kolom)**
+**Tabel 3.6 Spesifikasi Struktur Kolom Sheet `ReportLogs` (12 Kolom)**
 
 | Kolom | Nama Kolom | Tipe Data | Keterangan |
 | :---: | :--- | :--- | :--- |
-| A–D | `Log_ID`, `Timestamp_ISO`, `Cabang`, `Target_Email` | String | Identitas log (untuk anti-miss 24 jam), waktu kirim, scope cabang, & penerima. |
-| E–G | `Jumlah_Unit`, `Status`, `Pesan` | Integer / Enum / Text | Jumlah transaksi direkap, status (`SUCCESS`/`FAILED`), & keterangan pengiriman. |
+| A–D | `ID Laporan`, `Timestamp ISO`, `Waktu Kirim`, `Periode Laporan` | String | Identitas log (untuk anti-miss 24 jam), waktu kirim presisi, & tanggal periode rekap (Strict H-1). |
+| E–I | `Target Email`, `Total Unit`, `Unit Masuk`, `Unit Keluar`, `Lampiran Berkas` | String / Integer | Alamat penerima, ringkasan kuantitas mutasi, serta jumlah file lampiran PDF/Excel. |
+| J–L | `Status`, `Keterangan`, `Cabang Terkait` | Enum / Text / String | Status eksekusi Gmail API (`SUCCESS`/`FAILED`), catatan, & scope cabang (`ALL`/`D660`–`D664`). |
 
 ## 3.4 Perancangan Keamanan dan Role-Based Access Control (RBAC)
 Keamanan sistem dibangun melalui 4 mekanisme terpadu: (1) isolasi `APPSCRIPT_URL` dan `API_SECRET_TOKEN` di Vercel Environment Variables (`api/proxy.js`) tanpa ekspos ke browser; (2) autentikasi *server-first* (`ApiService.login`) tanpa *hardcoded password* disertai *lockout* 60 detik setelah 3x gagal sandi; (3) header keamanan HTTP (`X-Frame-Options: DENY`, `nosniff`); serta (4) pembatasan wewenang **RBAC** sesuai **Tabel 3.7**.
@@ -411,7 +413,7 @@ Keamanan sistem dibangun melalui 4 mekanisme terpadu: (1) isolasi `APPSCRIPT_URL
 | Status Koneksi Cloud & Database | ✅ Penuh | ❌ Disembunyikan |
 
 ## 3.5 Perancangan Antarmuka (UI/UX)
-Antarmuka dirancang *mobile-first* sekaligus ergonomis pada layar desktop menggunakan palet korporat Astra Daihatsu (Navy `#00205B`, Astra Red `#ED1B24`, Blue `#2563EB`, Slate `#F8FAFC`) dan font *Plus Jakarta Sans*. Elemen desain unggulan mencakup **Floating Desktop Header** adaptif 3 breakpoint (`md`/`lg`/`xl`) dengan tombol navigasi **Circular-to-Pill**, tata letak **Anti-Phantom-Gap** (`[&:not(.hidden)]:flex flex-col gap-*`), halaman Pengaturan **1-Kolom 8 Kartu**, serta ikon PWA bersudut melengkung transparan (`icon-rounded-512.png`) untuk Desktop/Android dan full-bleed (`icon-512.png`) khusus iOS Safari.
+Antarmuka dirancang *mobile-first* sekaligus ergonomis pada layar desktop menggunakan palet korporat Astra Daihatsu (Navy `#00205B`, Astra Red `#ED1B24`, Blue `#2563EB`, Slate `#F8FAFC`) dan font *Plus Jakarta Sans*. Elemen desain unggulan mencakup **Floating Desktop Header** adaptif 3 breakpoint (`md`/`lg`/`xl`) dengan 4 label navigasi seragam antara desktop dan mobile (**`Dashboard` · `Inventory` · `History` · `Settings`**), tombol navigasi **Circular-to-Pill** terisolasi dalam slot `flex-1` agar kartu profil tidak bergeser saat pindah menu, transisi tab halus 60fps (`.tab-view-enter` + *rAF deferral*), judul halaman mobile yang ringkas agar tidak terpotong, toolbar filter proporsional (`3 : 3 : 6`), tata letak **Anti-Phantom-Gap** (`[&:not(.hidden)]:flex flex-col gap-*`), halaman Pengaturan **1-Kolom 8 Kartu**, serta ikon PWA bersudut melengkung transparan (`icon-rounded-512.png`) untuk Desktop/Android dan full-bleed (`icon-512.png`) khusus iOS Safari.
 
 ---
 
@@ -426,9 +428,9 @@ Antarmuka dirancang *mobile-first* sekaligus ergonomis pada layar desktop menggu
 | :--- | :--- |
 | **Frontend & Styling** | HTML5 SPA (`index.html`), Tailwind CSS, Custom CSS (`styles.css`), Modular Vanilla JavaScript ES6+ (`config.js`, `state.js`, `api.js`, `scanner.js`, `notification.js`, `ui.js`, `app.js`) |
 | **Computer Vision & Ekspor** | Native `BarcodeDetector` API, `@zxing/library v0.21.3`, `Tesseract.js v5`, `jsPDF v2.5.1` + `AutoTable v3.8.2`, `ExcelJS v4.4.0` |
-| **PWA & Caching** | `manifest.json` (`v3` Rounded PNG Icons), Service Worker `sw.js` (`stockyard-pwa-v1.9.4`), `localStorage` |
+| **PWA & Caching** | `manifest.json` (`v3` Rounded PNG Icons), Service Worker `sw.js` (`stockyard-pwa-v1.9.11`), `localStorage` |
 | **Serverless Proxy & Hosting** | Vercel Serverless Functions (`api/proxy.js`), `vercel.json` (iOS Rewrites & Security Headers), GitHub CI/CD |
-| **Backend & Database Cloud** | Google Apps Script (`doGet`/`doPost` + `LockService`), Google Sheets (5 Tab), Google Drive, Gmail API |
+| **Backend & Database Cloud** | Google Apps Script (`kode.gs`: `doGet`/`doPost` + `LockService.tryLock`), Google Sheets (5 Tab), Google Drive, Gmail API |
 
 ## 4.2 Implementasi Backend dan Database
 Lapisan keamanan perantara diimplementasikan pada `api/proxy.js` yang memproses seluruh request frontend ke `/api/proxy`, menyuntikkan `API_SECRET_TOKEN` dari *Environment Variables* Vercel, menormalisasi alias action (`saveMutation` ➔ `recordMutation`), serta menyediakan endpoint `imageProxy` bebas CORS untuk memuat foto Google Drive saat ekspor PDF/Excel. Di sisi autentikasi, `ApiService.login()` menerapkan verifikasi *server-first* dengan prinsip *Zero-Bypass*.
@@ -468,8 +470,8 @@ Dilengkapi *Floating Pill Switch* terpusat untuk beralih antara **Katalog 13 Mod
 > - **Nomor & Judul:** Gambar 4.6 Tampilan Radar Logistik & Flight Board In-Transit (Kanban 3 Kolom)
 > - **Instruksi:** Buka aplikasi live (login Admin) -> navigasi ke tab `Inventory` lalu klik switch `In-Transit (inventoryBranchesView)` -> ambil tangkapan layar penuh halaman tersebut.
 
-### 4.3.4 Dual Scanner Barcode/OCR, Anti-Duplikat & Penguncian Konkurensi
-Modal scanner menggabungkan kamera *BarcodeDetector*/ZXing + OCR Tesseract, validasi ketat 11–13 kolom wajib, evaluasi siklus *Last State* (`AppState.evaluateMutationAllowed`), serta penguncian klik ganda (`App._isSavingMutation`) di `saveMutationData()`.
+### 4.3.4 Dual Scanner Barcode/OCR, Anti-Duplikat, Auto-Sync & Penguncian Konkurensi
+Modal scanner menggabungkan kamera *BarcodeDetector*/ZXing + OCR Tesseract, validasi ketat 11–13 kolom wajib, evaluasi siklus *Last State* (`AppState.evaluateMutationAllowed`), fitur **Auto-Sync Data Unit (`window.autoSyncUnitDataFromHistory`)** yang secara otomatis mengisi Model, Warna Mobil, pasangan VIN/Mesin, serta Cabang Asal (Admin) saat beralih ke `Unit Keluar` untuk unit yang telah tercatat masuk, serta penguncian klik ganda (`App._isSavingMutation`) di `saveMutationData()`.
 
 > **[REMINDER SCREENSHOT UI — PIC: TIM UI]**
 > - **Nomor & Judul:** Gambar 4.7 Tampilan Modal Dual Scanner Barcode/OCR & Formulir Verifikasi Mutasi
@@ -484,7 +486,7 @@ Modal scanner menggabungkan kamera *BarcodeDetector*/ZXing + OCR Tesseract, vali
 > - **File & Fungsi Target:** Buka file `assets/js/app.js`, cari fungsi `saveMutationData()` (pada bagian properti `_isSavingMutation: false` dan komentar `// 1. Guard anti-klik ganda`, baris 175–318), lalu ambil screenshot rapi menggunakan CodeSnap.
 
 ### 4.3.5 Menu Riwayat Audit, Ekspor Resmi & Menu Pengaturan 1-Kolom
-Menu Riwayat Audit menampilkan tabel 10 kolom dengan lencana Cabang Asal ➔ Tujuan, pratinjau foto unit & dokumen (*Lightbox*), serta tombol ekspor **PDF** & **Excel (.xlsx)** berkop resmi Astra Daihatsu. Menu Pengaturan menyusun 8 kartu 1-kolom mulai dari Profil, Pasang Aplikasi PWA, Otomatisasi Laporan, SLA Rute, Notifikasi Android, Cloud Health, hingga Logout.
+Menu Riwayat Audit menampilkan toolbar filter proporsional 4 dropdown (`Tanggal`, `Bulan`, `Tahun`, `Semua Cabang`) anti-terpotong, tabel 10 kolom dengan lencana Cabang Asal ➔ Tujuan, pratinjau foto unit & dokumen (*Lightbox*) untuk bukti **SPPDC, BSTKB, & OKK**, serta tombol ekspor **PDF** & **Excel (.xlsx)** berkop resmi Astra Daihatsu. Menu Pengaturan menyusun 8 kartu 1-kolom mulai dari Profil, Pasang Aplikasi PWA, Otomatisasi Laporan, SLA Rute (dengan ikon truk pengiriman), Notifikasi Android, Cloud Health, hingga Logout.
 
 > **[REMINDER SCREENSHOT UI — PIC: TIM UI]**
 > - **Nomor & Judul:** Gambar 4.10 Tampilan Menu Riwayat Audit & Ekspor PDF/Excel Berfoto
@@ -496,7 +498,7 @@ Menu Riwayat Audit menampilkan tabel 10 kolom dengan lencana Cabang Asal ➔ Tuj
 
 ## 4.4 Pengujian Sistem (*Black-Box Testing*)
 
-**Tabel 4.2 Hasil Pengujian Fungsional (*Black-Box Testing* — 18 Skenario)**
+**Tabel 4.2 Hasil Pengujian Fungsional (*Black-Box Testing* — 20 Skenario)**
 
 | No | Modul | Skenario Pengujian | Hasil yang Diharapkan | Status |
 | :---: | :--- | :--- | :--- | :---: |
@@ -517,7 +519,9 @@ Menu Riwayat Audit menampilkan tabel 10 kolom dengan lencana Cabang Asal ➔ Tuj
 | 15 | Ekspor PDF | Klik Ekspor PDF di Riwayat Audit | File `.pdf` A4 Landscape berkop Astra, foto, & TTD terunduh | **VALID** |
 | 16 | Ekspor Excel | Klik Ekspor Excel di Riwayat Audit | File `.xlsx` murni dengan foto tersemat rapi di sel terunduh | **VALID** |
 | 17 | Notifikasi | Uji notifikasi mutasi & rekap harian | Thumbnail foto seragam & toleransi rekap 24 jam aktif | **VALID** |
-| 18 | PWA & Responsif | Install di Android, iOS, Windows & resize `768px`–`1440px` | Header desktop tidak meluber; ikon Windows rounded bersih | **VALID** |
+| 18 | PWA & Responsif | Install di Android, iOS, Windows & resize `768px`–`1440px` | Header desktop tidak meluber; ikon Windows rounded bersih; judul mobile & dropdown filter tidak terpotong | **VALID** |
+| 19 | Auto-Sync Mutasi | Scan VIN yang sudah `Unit Masuk`, lalu pindah ke `Unit Keluar` | Model, warna (+ swatch), pasangan VIN/Mesin, & cabang asal (Admin) terisi otomatis dari riwayat | **VALID** |
+| 20 | Transisi Tab 60fps | Berpindah cepat antar tab `Dashboard`, `Inventory`, `History`, `Settings` | Transisi berjalan mulus 60fps tanpa kedipan `.scroll-reveal` maupun pergeseran kartu profil | **VALID** |
 
 ## 4.5 Evaluasi Perbandingan Kinerja Sebelum dan Sesudah Implementasi
 
@@ -538,9 +542,9 @@ Menu Riwayat Audit menampilkan tabel 10 kolom dengan lencana Cabang Asal ➔ Tuj
 # PENUTUP
 
 ## 5.1 Kesimpulan
-1. **Sistem Informasi Management StockYard (v2.27 PRO Enterprise PWA v1.9.4)** berhasil dirancang, dibangun, dan dioperasikan pada PT Astra International Tbk – Daihatsu Sales Operation (DSO) Area Lampung mencakup 5 cabang resmi (`D660`–`D664`) serta pengiriman *Luar Lampung*.
-2. Penerapan *Dual Scanning Engine* (BarcodeDetector/ZXing + Tesseract OCR), validasi siklus *Last State* anti-duplikat, dan proteksi konkurensi 5 lapis secara signifikan meningkatkan akurasi pencatatan persediaan kendaraan dan memperkuat sistem pengendalian internal (*audit trail*) yang relevan dengan standar PSAK 14 serta dokumentasi bukti penyerahan BKP (**BSTKB**).
-3. Fitur **Radar Logistik In-Transit Kanban**, ekspor **PDF & Excel berfoto**, serta otomasi pengiriman laporan harian pukul 08:00 WIB berhasil memangkas waktu operasional hingga ~90% dengan hasil uji *Black-Box Testing* 100% valid pada 18 skenario.
+1. **Sistem Informasi Management StockYard (v2.27 PRO Enterprise PWA v1.9.11)** berhasil dirancang, dibangun, dan dioperasikan pada PT Astra International Tbk – Daihatsu Sales Operation (DSO) Area Lampung mencakup 5 cabang resmi (`D660`–`D664`) serta pengiriman *Luar Lampung*.
+2. Penerapan *Dual Scanning Engine* (BarcodeDetector/ZXing + Tesseract OCR), validasi siklus *Last State* anti-duplikat, sinkronisasi otomatis data unit keluar, dan proteksi konkurensi 5 lapis secara signifikan meningkatkan akurasi pencatatan persediaan kendaraan dan memperkuat sistem pengendalian internal (*audit trail*) yang relevan dengan standar PSAK 14 serta dokumentasi bukti penyerahan BKP (**BSTKB**).
+3. Fitur **Radar Logistik In-Transit Kanban**, ekspor **PDF & Excel berfoto**, serta otomasi pengiriman laporan harian pukul 08:00 WIB berhasil memangkas waktu operasional hingga ~90% dengan hasil uji *Black-Box Testing* 100% valid pada 20 skenario.
 
 ## 5.2 Saran Pengembangan Lanjutan
 1. **Integrasi Web Push Server-Side (Firebase Cloud Messaging):** Mengaktifkan notifikasi *push* dari server agar peringatan keterlambatan SLA dan rekap harian tetap muncul meski aplikasi sedang tertutup penuh.

@@ -1,8 +1,8 @@
 # 📐 BLUEPRINT REKAYASA TEKNIS END-TO-END (`BLUEPRINT.md`)
 ## Sistem Informasi Management StockYard Kendaraan — PT Astra International Tbk (Daihatsu Sales Operation / DSO Lampung)
 
-> **Versi Sistem:** v2.27 PRO Enterprise (PWA Cache `stockyard-pwa-v1.9.4` • Manifest ID `management-stockyard-dso-lampung-v3`)  
-> **Basis Kode Aktual:** Seluruh spesifikasi pada dokumen ini disusun 100% berdasarkan inspeksi langsung (*ground-truth*) terhadap kode sumber aktif di repositori (`index.html`, `assets/css/styles.css`, `assets/js/*.js`, `api/proxy.js`, `manifest.json`, `sw.js`, dan `vercel.json`).  
+> **Versi Sistem:** v2.27 PRO Enterprise (PWA Cache `stockyard-pwa-v1.9.11` • Manifest ID `management-stockyard-dso-lampung-v3`)  
+> **Basis Kode Aktual:** Seluruh spesifikasi pada dokumen ini disusun 100% berdasarkan inspeksi langsung (*ground-truth*) terhadap kode sumber aktif di repositori (`index.html`, `assets/css/styles.css`, `assets/js/*.js`, `api/proxy.js`, `manifest.json`, `sw.js`, `vercel.json`, serta backend Google Apps Script `kode.gs`).  
 > **Cakupan Operasional:** Sentra DSO Lampung (`ALL`), 5 Cabang Resmi (`D660 - Ahmad Yani`, `D661 - Soekarno Hatta`, `D662 - Bandar Jaya`, `D663 - Lampung Utara`, `D664 - Lampung Timur`), serta Rute Pengiriman Eksternal (`Luar Lampung`).
 
 ---
@@ -19,7 +19,7 @@ flowchart TB
         HTML["index.html + assets/css/styles.css\n(Tailwind CSS SPA + Floating Header)"]
         CORE["Core Modular JS\nconfig.js • state.js • api.js • app.js"]
         FEAT["Feature Modules\nscanner.js (BarcodeDetector + ZXing + OCR)\nnotification.js (Native Tray & SLA Alert)\nui.js (Kanban Radar OKK + jsPDF + ExcelJS)"]
-        PWA["PWA Layer\nmanifest.json (v3 Rounded Icons)\nsw.js (stockyard-pwa-v1.9.4)\nLocalStorage Cache (Instant Boot)"]
+        PWA["PWA Layer\nmanifest.json (v3 Rounded Icons)\nsw.js (stockyard-pwa-v1.9.11)\nLocalStorage Cache (Instant Boot)"]
     end
 
     subgraph T2["TIER 2: Security & Edge Gateway (Vercel Serverless)"]
@@ -29,7 +29,7 @@ flowchart TB
 
     subgraph T3["TIER 3: Serverless Backend & Cloud Persistence (Google Workspace)"]
         GAS["Google Apps Script Web App\n(doGet & doPost + LockService)"]
-        GS[("Google Spreadsheet Master\n• HistoryMutasi (17 Kolom)\n• Inventory (6 Kolom)\n• UserPIC (7+ Kolom)\n• SystemConfig (Key-Value)\n• ReportLogs (Audit Email)")]
+        GS[("Google Spreadsheet Master\n• HistoryMutasi (17 Kolom)\n• Inventory (6 Kolom)\n• UserPIC (10 Kolom)\n• SystemConfig (3 Kolom Key-Value)\n• ReportLogs (12 Kolom Audit Email)")]
         GD[("Google Drive Archive\n• Foto Fisik Unit\n• Foto Dokumen (SPPDC/BSTKB/OKK)\n• Avatar Profil Petugas")]
         GMAIL["Gmail API & Time-Driven Trigger\n(Rekap Harian Otomatis 08:00 WIB\n& Notifikasi Mutasi Realtime)"]
     end
@@ -62,11 +62,12 @@ flowchart TB
 Management StockYard/
 ├── index.html                        # SPA Shell, seluruh View (Dashboard, Inventory, History, Settings) & Modal
 ├── manifest.json                     # Web App Manifest (id: v3, standalone, icon-rounded PNG)
-├── sw.js                             # Service Worker (stockyard-pwa-v1.9.4, hybrid fetch, push & sync)
+├── sw.js                             # Service Worker (stockyard-pwa-v1.9.11, hybrid fetch, push & sync)
 ├── vercel.json                       # Rewrite iOS apple-touch-icon, favicon, Security & Cache Headers
 ├── PRD.md                            # Product Requirements Document resmi
 ├── BLUEPRINT.md                      # Dokumen Rekayasa Teknis End-to-End ini
-├── LAPORAN_PKL_STOCKYARD.md          # Naskah Laporan PKL lengkap Bab I–V
+├── LAPORAN_PKL.md                    # Naskah Laporan PKL lengkap Bab I–V (Standar Polinela)
+├── kode.gs                           # Backend Google Apps Script (lokal/git-ignored via *.gs demi keamanan)
 ├── api/
 │   └── proxy.js                      # Vercel Serverless Reverse Proxy, Health Check & Drive Image Proxy
 └── assets/
@@ -99,17 +100,17 @@ Management StockYard/
 | File / Modul | Tanggung Jawab Teknis Utama |
 | :--- | :--- |
 | `index.html` | Kerangka SPA 4 tab utama (`viewDashboard`, `viewInventory`, `viewHistory`, `viewSettings`) + `viewModelDetail`, portal login (`enterpriseLoginPortal`), modal scanner & mutasi, modal konfirmasi kustom, registrasi Service Worker, dan logika *install prompt* PWA (`beforeinstallprompt`). |
-| `assets/css/styles.css` | Definisi animasi `.desk-nav-btn` (*Circular-to-Pill* dengan `cubic-bezier(0.22, 1, 0.36, 1)`), animasi `.pulseAura` tombol scanner mobile, *scroll reveal*, dan utilitas *safe-area* notch perangkat mobile. |
+| `assets/css/styles.css` | Definisi animasi `.desk-nav-btn` (*Circular-to-Pill* dengan `cubic-bezier(0.22, 1, 0.36, 1)`), animasi transisi tab GPU `.tab-view-enter` (`0.22s`), animasi `.pulseAura` tombol scanner mobile, *scroll reveal*, dan utilitas *safe-area* notch perangkat mobile. |
 | `api/proxy.js` | Gerbang *Serverless Function* Vercel (`/api/proxy`) untuk injeksi `API_SECRET_TOKEN`, auto-deteksi multi-alias `APPSCRIPT_URL`, normalisasi alias action (`saveMutation` ➔ `recordMutation`), diagnostik `?action=health`, dan proxy gambar bebas CORS `?action=imageProxy`. |
 | `assets/js/config.js` | Menyimpan daftar 5 cabang resmi (`BRANCH_LIST`), estimasi SLA default (`DEFAULT_TRANSIT_TIMES`), struktur dasar 6 akun `USER_ACCOUNTS`, helper `formatBranch()`, serta resolver endpoint aktif `getActiveEndpoint()` (mode `proxy` vs `direct`). |
 | `assets/js/state.js` | Menyimpan seluruh state reaktif (`AppState`), katalog 13 model (`vehicleCatalog`), helper RBAC (`isAdmin()`, `getUserBranch()`, `getUserBranchCode()`), validasi siklus mutasi (`evaluateMutationAllowed()`), kalkulasi unit *In-Transit* (`getInTransitUnits()`), serta persistensi `localStorage`. |
 | `assets/js/api.js` | Menangani seluruh request HTTP via `ApiService.request()`, sinkronisasi data komprehensif `fetchInitialData()` (termasuk deduplikasi dan normalisasi tanggal/dokumen), autentikasi server-first `login()`, `saveMutation()`, `updateProfile()`, `updateConfig()`, `updateBranchTargetEmail()`, `triggerEmailReport()`, dan `checkHealth()`. |
 | `assets/js/scanner.js` | Kontrol kamera 720p/continuous-focus, *Tap-to-Focus*, zoom `1x/1.5x/2x`, pemindaian ganda (*Native Hardware `BarcodeDetector`* + *ZXing `MultiFormatReader`*), *lazy-load Tesseract.js OCR Worker*, serta umpan balik audio (`1760Hz` sukses / `440Hz` duplikat) & getaran haptik. |
 | `assets/js/notification.js` | Manajemen izin `Notification API`, pengiriman notifikasi via `ServiceWorkerRegistration.showNotification()`, standarisasi foto (`resolveUnitPhoto()`), deteksi keterlambatan SLA transit tiap 30 detik (`checkDelaysAndNotify()`), dan pelacakan anti-miss laporan harian 24 jam (`checkNewReportLogsAndNotify()`). |
-| `assets/js/ui.js` | Router SPA `switchTab()`, Hero Carousel, Grafik Donat SVG interaktif, Katalog 13 Model, papan Kanban 3 kolom Radar OKK + Modal Validasi Luar Lampung, manajemen *anti brute-force lockout* 60 detik, custom *Bottom Sheet Picker*, serta generator ekspor **PDF (`jsPDF`)** dan **Excel (`.xlsx` via `ExcelJS`)** berfoto. |
-| `assets/js/app.js` | Inisialisasi siklus hidup aplikasi (`App.init()`), timer polling sinkronisasi latar belakang (`startRealtimeSync()`), flag mutex `_isSavingMutation`, fungsi transaksi `saveMutationData()`, serta validator ketat 11–13 kolom wajib (`window.checkMutationFormCompleteness()`). |
+| `assets/js/ui.js` | Router SPA 60fps `switchTab()` (dengan *rAF deferral* & throttle sync 15 detik), Hero Carousel, Grafik Donat SVG interaktif, Katalog 13 Model, papan Kanban 3 kolom Radar OKK + Modal Validasi Luar Lampung, manajemen *anti brute-force lockout* 60 detik, custom *Bottom Sheet Picker*, serta generator ekspor **PDF (`jsPDF`)** dan **Excel (`.xlsx` via `ExcelJS`)** berfoto. |
+| `assets/js/app.js` | Inisialisasi siklus hidup aplikasi (`App.init()`), timer polling sinkronisasi latar belakang (`startRealtimeSync()`), flag mutex `_isSavingMutation`, fungsi transaksi `saveMutationData()`, sinkronisasi otomatis data unit dari riwayat (`autoSyncUnitDataFromHistory()`), serta validator ketat 11–13 kolom wajib (`window.checkMutationFormCompleteness()`). |
 | `manifest.json` | Metadata instalasi PWA lintas OS (`id: management-stockyard-dso-lampung-v3`, `display: standalone`, ikon rounded transparan `192×192` & `512×512`). |
-| `sw.js` | Service Worker `stockyard-pwa-v1.9.4` yang mengatur *pre-cache App Shell*, *auto-cleanup* cache lama, strategi *Network-Only* API, *Network-First* HTML, *Stale-While-Revalidate* aset statis, serta listener `notificationclick`, `push`, dan `periodicsync`. |
+| `sw.js` | Service Worker `stockyard-pwa-v1.9.11` yang mengatur *pre-cache App Shell*, *auto-cleanup* cache lama, strategi *Network-Only* API, *Network-First* HTML, *Stale-While-Revalidate* aset statis, serta listener `notificationclick` (meneruskan `tab` & `mode`), `push`, dan `periodicsync`. |
 | `vercel.json` | Konfigurasi *cleanUrls*, rewrite path `/apple-touch-icon*.png` & `/favicon.ico` untuk kompatibilitas Safari iOS, header keamanan HTTP (`X-Frame-Options: DENY`, `nosniff`), dan aturan cache `no-store` khusus `sw.js`. |
 
 ---
@@ -151,7 +152,7 @@ Berdasarkan inspeksi terhadap `assets/js/api.js` (`fetchInitialData`, `saveMutat
 | **E** | `Total_Keluar` | `Integer` | `>= 0` (Auto-increment / `COUNTIFS`) | Akumulasi total transaksi `Unit Keluar` untuk model terkait. |
 | **F** | `Stock_Yard` | `Integer` | Rumus: `=MAX(0, D2-E2)` | Stok bersih fisik unit (*Net Stock*) yang tersedia di pool yard. |
 
-### 3.3 Tab 3: `UserPIC` (8 Kolom — Akun Operasional, RBAC & Target Email Cabang)
+### 3.3 Tab 3: `UserPIC` (10 Kolom — Akun Operasional, RBAC & Target Email Cabang)
 
 | Kolom | Nama Kolom (Header) | Tipe Data | Constraint / Rumus | Keterangan |
 | :---: | :--- | :--- | :--- | :--- |
@@ -161,10 +162,12 @@ Berdasarkan inspeksi terhadap `assets/js/api.js` (`fetchInitialData`, `saveMutat
 | **D** | `Nama_Lengkap` | `String` | `NOT NULL` | Nama tampilan petugas/unit kerja pada kartu profil & header. |
 | **E** | `Cabang` | `String` | `NOT NULL` | Area penugasan resmi (`Sentra Lampung...` atau `D660 - Ahmad Yani` s/d `D664`). |
 | **F** | `Jabatan` | `Enum String` | `ADMIN HEAD / BRANCH MANAGER` \| `SECURITY` | Menentukan hak akses RBAC (`Admin` vs `User` cabang). |
-| **G** | `Target_Email` | `Text (CSV)` | Multi-email dipisah koma | Daftar email penerima laporan harian eksklusif per cabang (diubah via `updateBranchTargetEmail`). |
-| **H** | `Avatar_URL` | `URL String` | URL Google Drive | Tautan foto profil petugas (foto lama otomatis di-trash saat ganti foto baru). |
+| **G** | `TARGET_EMAIL` | `Text (CSV)` | Multi-email dipisah koma | Daftar email penerima laporan harian eksklusif per cabang (diubah via `updateBranchTargetEmail`). |
+| **H** | `URL_Foto_Profil` | `URL String` | URL Google Drive | Tautan foto profil petugas (foto lama otomatis di-trash saat ganti foto baru). |
+| **I** | `Status_Akun` | `Enum String` | `Active` / `Aktif` | Status keaktifan akun operasional cabang. |
+| **J** | `Terakhir_Login` | `String` | `dd/MM/yyyy HH:mm:ss WIB` | Timestamp login terakhir yang diperbarui otomatis setiap autentikasi berhasil. |
 
-### 3.4 Tab 4: `SystemConfig` (2 Kolom Key-Value — Parameter Otomatisasi & SLA)
+### 3.4 Tab 4: `SystemConfig` (3 Kolom Key-Value-Deskripsi — Parameter Otomatisasi & SLA)
 
 | Key (`Kolom A`) | Tipe Nilai (`Kolom B`) | Default / Format | Keterangan |
 | :--- | :--- | :--- | :--- |
@@ -177,17 +180,22 @@ Berdasarkan inspeksi terhadap `assets/js/api.js` (`fetchInitialData`, `saveMutat
 | `TRANSIT_TIME_D660` s/d `D664` | `Integer (Menit)` | `45, 30, 90, 150, 180` | Estimasi durasi SLA standar per cabang tujuan (`D660`–`D664`). |
 | `TRANSIT_ROUTES_JSON` | `JSON Array String` | `[{"origin":"D661","dest":"D660","duration":45,...}]` | Matriks dinamis rute *point-to-point* antar-cabang yang dikelola Admin. |
 
-### 3.5 Tab 5: `ReportLogs` (Log Audit Pengiriman Laporan Email Harian)
+### 3.5 Tab 5: `ReportLogs` (12 Kolom — Log Audit Pengiriman Laporan Email Harian)
 
 | Kolom | Nama Kolom (Header) | Tipe Data | Constraint / Rumus | Keterangan |
 | :---: | :--- | :--- | :--- | :--- |
-| **A** | `Log_ID` | `String` | `PK`, Unik | ID log pengiriman (dilacak `NotificationService._seenReportIds` untuk anti-miss 24 jam). |
-| **B** | `Timestamp_ISO` | `ISO 8601 String` | `NOT NULL` | Waktu presisi eksekusi pengiriman email oleh server Apps Script. |
-| **C** | `Cabang` | `String` | `DSO LAMPUNG` \| `D660`–`D664` | Scope cabang laporan yang dikirim. |
-| **D** | `Target_Email` | `String` | `NOT NULL` | Alamat email tujuan pengiriman laporan. |
-| **E** | `Jumlah_Unit` | `Integer` | `>= 0` | Total transaksi mutasi yang direkap dalam periode laporan. |
-| **F** | `Status` | `Enum String` | `SUCCESS` \| `FAILED` | Status eksekusi Gmail API. |
-| **G** | `Pesan` | `Text` | Opsional | Ringkasan hasil pengiriman atau detail galat jika gagal. |
+| **A** | `ID Laporan` | `String` | `PK`, Unik (`REP-YYYYMMDD-HHmmss`) | ID log pengiriman (dilacak `NotificationService._seenReportIds` untuk anti-miss 24 jam). |
+| **B** | `Timestamp ISO` | `ISO 8601 String` | `NOT NULL` | Waktu presisi eksekusi pengiriman email oleh server Apps Script. |
+| **C** | `Waktu Kirim` | `String` | `dd/MM/yyyy HH:mm WIB` | Format tampilan waktu kirim lokal WIB. |
+| **D** | `Periode Laporan` | `String` | `dd/MM/yyyy` (Strict H-1) | Tanggal periode operasional yang direkap oleh laporan harian. |
+| **E** | `Target Email Penerima` | `String` | `NOT NULL` | Daftar alamat email tujuan pengiriman laporan. |
+| **F** | `Total Unit` | `Integer` | `>= 0` | Total transaksi mutasi yang direkap dalam periode laporan. |
+| **G** | `Unit Masuk` | `Integer` | `>= 0` | Jumlah mutasi `Unit Masuk` pada periode laporan. |
+| **H** | `Unit Keluar` | `Integer` | `>= 0` | Jumlah mutasi `Unit Keluar` pada periode laporan. |
+| **I** | `Lampiran Berkas` | `Integer` | `>= 0` | Jumlah file lampiran PDF/Excel yang dikirimkan bersama email. |
+| **J** | `Status` | `Enum String` | `SUCCESS` \| `FAILED` | Status eksekusi Gmail API. |
+| **K** | `Keterangan` | `Text` | Opsional | Ringkasan hasil pengiriman atau detail galat jika gagal. |
+| **L** | `Cabang Terkait` | `String` | `ALL` \| `D660`–`D664` | Scope cabang laporan yang dikirim. |
 
 ---
 
@@ -295,7 +303,7 @@ Seluruh komunikasi frontend-backend melewati endpoint tunggal Vercel Serverless 
    - **Lapis 2 (Validasi Siklus Mutasi *Last State*):** `AppState.evaluateMutationAllowed()` di `assets/js/state.js` memvalidasi alur resmi `Masuk (SPPDC) ➔ Keluar (OKK) ➔ Masuk Cabang Tujuan (OKK) ➔ Keluar Customer (BSTKB)` dan menolak aksi berulang yang sama.
    - **Lapis 3 (Strict Form Completeness Guard):** `window.checkMutationFormCompleteness()` mengunci tombol submit hingga 11–13 kolom wajib + foto terisi lengkap dan cabang tujuan tidak sama dengan cabang asal.
    - **Lapis 4 (Deduplikasi Sinkronisasi):** `ApiService.fetchInitialData()` menyaring rekaman ganda berdasarkan `id:<ID>` dan kombinasi `combo:<VIN>|<TYPE>|<DATE>|<HH:MM>`.
-   - **Lapis 5 (Server Atomic Lock):** Backend Google Apps Script membungkus operasi baca-validasi-tulis dengan `LockService.getScriptLock().waitLock(15000)` + `SpreadsheetApp.flush()` agar simpan bersamaan antar-pos cabang tereksekusi atomik tanpa *race condition*.
+   - **Lapis 5 (Server Atomic Lock):** Backend Google Apps Script (`kode.gs` aksi `recordMutation`) membungkus operasi baca-validasi-tulis dengan `LockService.getScriptLock().tryLock(15000)` dalam blok `try { ... } finally { lock.releaseLock(); }` + `SpreadsheetApp.flush()` agar simpan bersamaan antar-pos cabang tereksekusi atomik tanpa *race condition*.
 
 > **[REMINDER SCREENSHOT KODE — PIC: TIM HARDCODE]**
 > - **Nomor & Judul:** Gambar 4.3 Potongan Kode Evaluasi Siklus Mutasi & Deteksi Anti-Duplikat Antar-Cabang
@@ -318,8 +326,11 @@ Seluruh komunikasi frontend-backend melewati endpoint tunggal Vercel Serverless 
 - **Instant Boot & Background Sync:** Saat aplikasi dibuka, `App.init()` langsung me-render UI dari `localStorage` (*zero blank screen*), lalu memanggil `App.syncBackendData()` dan menjalankan polling berkala (`startRealtimeSync()`, default tiap 15 detik) serta sinkronisasi ulang otomatis saat event `online`, `focus`, dan `visibilitychange`.
 - **Dual-Engine Scanner (`assets/js/scanner.js`):** Memprioritaskan *Hardware-Accelerated `BarcodeDetector`* (zero-copy GPU pada Chrome Android) dengan fallback `ZXing.MultiFormatReader` (Code 128, Code 39, Code 93, QR) dan *lazy-loaded* `Tesseract.createWorker('eng')` khusus mode baca teks stiker OCR.
 - **Standarisasi Notifikasi Native (`assets/js/notification.js`):** Fungsi `resolveUnitPhoto()` menjamin konsistensi thumbnail notifikasi (Prioritas 1: Foto dokumentasi fisik security `unitPhoto` ➔ Prioritas 2: Foto katalog model ➔ Fallback: `icon-192.png`), dilengkapi toleransi mutasi latar belakang 2 jam dan toleransi laporan harian 24 jam penuh (`_seenReportIds`).
-- **UI/UX Adaptif & Anti-Phantom-Gap:**
-  - Floating Desktop Header (`index.html` baris 78–152) beradaptasi pada 3 breakpoint (`md` `768px–1023px` ringkas, `lg` `1024px–1279px` judul penuh, `xl` `1280px+` tampil penuh beserta nama operator) dengan tombol navigasi **Circular-to-Pill** (`styles.css`).
+- **Auto-Sync Data Unit dari Riwayat (`window.autoSyncUnitDataFromHistory`):** Ketika petugas memindai VIN/No. Mesin yang sudah pernah tercatat `Unit Masuk` lalu mengalihkan jenis mutasi ke `Unit Keluar` (atau sebaliknya untuk unit transit `OKK` yang akan diterima sebagai `Unit Masuk`), formulir secara otomatis mengisi **Model**, **Warna Mobil** (+ swatch warna), pasangan **VIN/No. Mesin**, serta **Cabang Asal** (khusus Admin) guna mencegah ketidakcocokan data.
+- **UI/UX Adaptif, Transisi 60fps & Anti-Phantom-Gap:**
+  - Floating Desktop Header (`index.html` baris 78–155) menyamakan 4 label navigasi dengan mobile bottom navbar (`Dashboard`, `Inventory`, `History`, `Settings`), mengisolasi `<nav>` pada kontainer `flex-1`, serta mengunci lebar teks kartu profil (`w-[112px] 2xl:w-[155px]`) agar perpindahan tab tidak pernah menggeser header.
+  - Perpindahan menu (`UI.switchTab()` di `assets/js/ui.js` & `.tab-view-enter` di `styles.css`) menerapkan *same-tab guard*, visibilitas instan `.scroll-reveal`, penghapusan render off-screen berlebih, *1-frame `requestAnimationFrame` deferral*, dan *throttle* `App.syncBackendData(true)` maksimal 1x per 15 detik agar transisi berjalan halus 60fps.
+  - Toolbar filter Riwayat (`viewHistory`) dan Detail Model (`viewModelDetail`) menggunakan proporsi grid `3 : 3 : 6` dengan 4 dropdown proporsional (`1fr : 1fr : 1fr : 1.35fr`) agar teks filter tidak terpotong, sementara judul halaman mobile otomatis menggunakan label ringkas (`Inventory`, `History`, `Settings`).
   - Seluruh view utama memakai `[&:not(.hidden)]:flex flex-col gap-*` untuk mencegah celah kosong tak terlihat akibat elemen anak `.hidden`.
 
 ### 5.2 Konfigurasi PWA (`manifest.json` & `sw.js`)
@@ -327,7 +338,7 @@ Seluruh komunikasi frontend-backend melewati endpoint tunggal Vercel Serverless 
   - `"id": "management-stockyard-dso-lampung-v3"` — Rotasi ID memastikan Windows Desktop selalu membuat folder `.ico` baru tanpa tertimpa cache ikon lama.
   - `"display": "standalone"`, `"theme_color": "#00205B"`, `"background_color": "#F8FAFC"`.
   - `"icons"` memakai PNG murni bersudut melengkung transparan (`icon-rounded-192.png` & `icon-rounded-512.png`, `purpose: "any"`) agar shortcut Windows Desktop dan Android tampil rapi tanpa kotak putih, sementara `<link rel="apple-touch-icon">` di `index.html` & rewrite di `vercel.json` tetap memakai `icon-512.png` full-bleed opaque agar iOS Safari tidak mengisi sudut transparan dengan warna hitam.
-- **`sw.js` (`CACHE_NAME = 'stockyard-pwa-v1.9.4'`):**
+- **`sw.js` (`CACHE_NAME = 'stockyard-pwa-v1.9.11'`):**
   - `install`: Pre-cache 17 aset inti App Shell menggunakan `Promise.allSettled()` + `self.skipWaiting()`.
   - `activate`: Menghapus seluruh cache versi usang dan langsung mengambil alih kontrol via `self.clients.claim()`.
   - `fetch`:
@@ -384,7 +395,8 @@ Seluruh komunikasi frontend-backend melewati endpoint tunggal Vercel Serverless 
 | **QA-05** | Concurrency | Simpan bersamaan 2 perangkat & klik ganda | Tekan simpan beruntun cepat & simpan serentak dari 2 HP | `_isSavingMutation` mencegah klik ganda; `LockService` mengantrekan 2 request tanpa data tertimpa. |
 | **QA-06** | Radar OKK & Luar Lampung | Pengiriman antar-cabang & eksternal | Simpan `Unit Keluar` OKK `D661 ➔ D660` & SPPDC `Luar Lampung (Palembang)` SLA 2 Hari | Keduanya muncul di Kanban *Sedang Di Jalan* dengan timer live; unit Luar Lampung selesai via Modal Astra Daihatsu. |
 | **QA-07** | Ekspor PDF & Excel | Generate laporan resmi berfoto | Klik Ekspor PDF & Excel di Riwayat Audit | File `.pdf` & `.xlsx` terunduh berkop Astra Daihatsu, 13 kolom, foto tersemat via `imageProxy`, & blok TTD. |
-| **QA-08** | PWA & Responsivitas | Install Android, iOS, Windows & resize desktop | Uji lebar `360px`, `768px`, `1024px`, `1440px` + Install PWA | Header desktop adaptif tidak meluber; ikon Windows rounded transparan; ikon iOS full-bleed tanpa sudut hitam. |
+| **QA-08** | PWA & Responsivitas | Install Android, iOS, Windows & resize desktop | Uji lebar `360px`, `768px`, `1024px`, `1440px` + Install PWA | Header desktop adaptif tidak meluber; ikon Windows rounded transparan; ikon iOS full-bleed tanpa sudut hitam; judul mobile & dropdown filter tidak terpotong. |
+| **QA-09** | Auto-Sync & 60fps Nav | Pindah `Unit Masuk` ➔ `Unit Keluar` & ganti tab cepat | Scan VIN existing lalu pindah ke `Unit Keluar`; klik berpindah antar 4 tab secara cepat | Model, warna, pasangan VIN/Mesin, & cabang asal (Admin) terisi otomatis; transisi tab mulus 60fps tanpa kedipan maupun pergeseran kartu profil. |
 
 ### 7.2 Panduan Troubleshooting Teknis
 
@@ -394,7 +406,7 @@ Seluruh komunikasi frontend-backend melewati endpoint tunggal Vercel Serverless 
 | **Ikon Desktop Windows masih menampilkan sudut putih / ikon lama** | Windows Explorer meng-cache file `.ico` lama berdasarkan `manifest.id` yang sama. | Pastikan `"id"` di `manifest.json` sudah dirotasi (`v3`), hapus aplikasi lama lewat `chrome://apps`, tekan `Ctrl + Shift + R`, lalu install ulang. |
 | **Tombol "Pasang di Perangkat Ini" tidak memicu dialog install Chrome** | Ikon manifest bukan PNG murni (`image/png`) atau Service Worker belum aktif. | Pastikan `icon-rounded-192.png` & `icon-rounded-512.png` berformat PNG asli dengan dimensi tepat, serta `sw.js` berstatus *Activated*. |
 | **Foto tidak muncul di hasil ekspor PDF/Excel** | Hambatan CORS browser saat mengambil gambar langsung dari `drive.google.com`. | Verifikasi `/api/proxy?action=imageProxy&fileId=<ID>` mengembalikan `200 OK` dan izin folder Drive disetel *Anyone with the link — Viewer*. |
-| **Pembaruan UI/JS belum muncul di perangkat petugas** | Cache Service Worker lama masih aktif di browser klien. | Naikkan nilai `CACHE_NAME` di `sw.js` (misal `v1.9.4` ➔ `v1.9.5`) dan perbarui query `?v=` pada tag `<script>`/`<link>` di `index.html`. |
+| **Pembaruan UI/JS belum muncul di perangkat petugas** | Cache Service Worker lama masih aktif di browser klien. | Naikkan nilai `CACHE_NAME` di `sw.js` (misal `v1.9.11` ➔ `v1.9.12`) dan perbarui query `?v=` pada tag `<script>`/`<link>` di `index.html`. |
 
 ---
 
