@@ -104,13 +104,13 @@
               <svg class="desk-nav-icon w-[18px] h-[18px] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
               <span class="desk-nav-label">Inventory</span>
             </button>
-            <button onclick="switchTab('history')" id="desk-nav-history" title="Riwayat Audit" aria-label="Riwayat Audit" class="desk-nav-btn rounded-full text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center whitespace-nowrap cursor-pointer">
+            <button onclick="switchTab('history')" id="desk-nav-history" title="History" aria-label="History" class="desk-nav-btn rounded-full text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center whitespace-nowrap cursor-pointer">
               <svg class="desk-nav-icon w-[18px] h-[18px] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              <span class="desk-nav-label">Riwayat</span>
+              <span class="desk-nav-label">History</span>
             </button>
-            <button onclick="switchTab('settings')" id="desk-nav-settings" title="Pengaturan" aria-label="Pengaturan" class="desk-nav-btn rounded-full text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center whitespace-nowrap cursor-pointer">
+            <button onclick="switchTab('settings')" id="desk-nav-settings" title="Settings" aria-label="Settings" class="desk-nav-btn rounded-full text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center whitespace-nowrap cursor-pointer">
               <svg class="desk-nav-icon w-[18px] h-[18px] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              <span class="desk-nav-label">Pengaturan</span>
+              <span class="desk-nav-label">Settings</span>
             </button>
           </nav>
         </div>
@@ -1094,7 +1094,7 @@
                 </div>
                 <div class="min-w-0">
                   <div class="flex items-center gap-2">
-                    <h2 class="text-sm sm:text-base md:text-lg font-black text-slate-900 tracking-tight truncate">Katalog & Inventory Kendaraan</h2>
+                    <h2 class="text-sm sm:text-base md:text-lg font-black text-slate-900 tracking-tight truncate"><span class="sm:hidden">Inventory</span><span class="hidden sm:inline">Katalog &amp; Inventory Kendaraan</span></h2>
                     <span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold bg-blue-50 text-blue-600 border border-blue-200/80 whitespace-nowrap flex-shrink-0">13 Model</span>
                   </div>
                   <p class="text-[10.5px] sm:text-xs text-slate-400 font-medium mt-0.5 truncate">Katalog resmi 13 lini mobil Daihatsu beserta rincian stok unit di yard.</p>
@@ -1285,7 +1285,7 @@
             </div>
 
             <!-- Search Input -->
-            <div class="lg:col-span-4">
+            <div class="lg:col-span-3">
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1.5 px-0.5">Pencarian Cepat</span>
               <div class="relative">
                 <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
@@ -1296,17 +1296,17 @@
               </div>
             </div>
 
-            <!-- Dropdown Tanggal, Bulan, Tahun -->
-            <div class="lg:col-span-5">
+            <!-- Dropdown Tanggal, Bulan, Tahun, Cabang -->
+            <div class="lg:col-span-6">
               <div class="flex items-center justify-between mb-1.5 px-0.5">
                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 flex items-center">
                   <svg class="w-3 h-3 mr-1 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                  Filter Periode Waktu
+                  Filter Periode &amp; Cabang
                 </span>
                 <button type="button" onclick="resetModelDateFilter()" class="text-[10px] font-extrabold text-rose-500 hover:text-rose-600 hover:underline cursor-pointer">Reset Waktu</button>
               </div>
               
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+              <div class="grid grid-cols-2 sm:grid-cols-[1fr_1fr_1fr_1.35fr] gap-1.5 sm:gap-2">
                 <!-- Dropdown Tanggal -->
                 <select id="modelFilterDate" onchange="applyModelDateFilter()" class="bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-[11px] font-semibold text-slate-700 focus:outline-none truncate">
                   <option value="all">Semua Tgl</option>
@@ -1447,10 +1447,10 @@
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
-                  <h2 class="text-sm sm:text-base md:text-lg font-black text-slate-900 tracking-tight truncate">Riwayat Audit & Serah Terima</h2>
+                  <h2 class="text-sm sm:text-base md:text-lg font-black text-slate-900 tracking-tight truncate"><span class="sm:hidden">History</span><span class="hidden sm:inline">Riwayat Audit &amp; Serah Terima</span></h2>
                   <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[9.5px] font-extrabold bg-emerald-50 text-emerald-600 border border-emerald-200/80 whitespace-nowrap">Terverifikasi</span>
                 </div>
-                <p class="text-[10.5px] sm:text-xs text-slate-400 font-medium mt-0.5 truncate">Rekapitulasi tabel mutasi unit masuk/keluar, VIN, petugas PIC, & dokumen DO.</p>
+                <p class="text-[10.5px] sm:text-xs text-slate-400 font-medium mt-0.5 truncate">Rekapitulasi mutasi unit masuk/keluar, No. Rangka (VIN), petugas PIC, serta dokumen SPPDC, BSTKB, &amp; OKK.</p>
               </div>
             </div>
 
@@ -1471,7 +1471,7 @@
           <!-- Row 2: Segmented Tabs, Search Input & Clean Custom Period Dropdowns -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
             <!-- Segmented Tab Filter -->
-            <div class="lg:col-span-4">
+            <div class="lg:col-span-3">
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1.5 px-0.5">Jenis Mutasi</span>
               <div class="grid grid-cols-3 bg-slate-100/90 p-1 rounded-2xl text-xs font-bold text-center border border-slate-200/60">
                 <button type="button" onclick="filterHistoryTab('all')" id="histTab-all" class="py-2 rounded-xl bg-white text-slate-900 shadow-xs transition cursor-pointer flex items-center justify-center space-x-1">
@@ -1490,28 +1490,28 @@
             </div>
 
             <!-- Search Input -->
-            <div class="lg:col-span-4">
+            <div class="lg:col-span-3">
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1.5 px-0.5">Pencarian Cepat</span>
               <div class="relative">
                 <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                <input type="text" id="historySearchInput" oninput="applyHistoryDateFilter()" placeholder="Cari model, VIN, mesin, petugas PIC..." class="w-full bg-slate-50/90 hover:bg-slate-100/70 focus:bg-white border border-slate-200/90 rounded-2xl py-2.5 pl-9 pr-16 text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
+                <input type="text" id="historySearchInput" oninput="applyHistoryDateFilter()" placeholder="Cari model, VIN, mesin, PIC..." class="w-full bg-slate-50/90 hover:bg-slate-100/70 focus:bg-white border border-slate-200/90 rounded-2xl py-2.5 pl-9 pr-16 text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
                 <button type="button" id="historySearchClearBtn" onclick="clearHistorySearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-lg bg-slate-200/80 hover:bg-slate-300 text-slate-600 text-[10px] font-extrabold transition cursor-pointer">
                   Reset ×
                 </button>
               </div>
             </div>
 
-            <!-- Date / Month / Year Custom Dropdowns -->
-            <div class="lg:col-span-4">
+            <!-- Date / Month / Year / Branch Custom Dropdowns -->
+            <div class="lg:col-span-6">
               <div class="flex items-center justify-between mb-1.5 px-0.5">
                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 flex items-center">
                   <svg class="w-3 h-3 mr-1 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                  Filter Periode Waktu
+                  Filter Periode &amp; Cabang
                 </span>
                 <button type="button" onclick="resetHistoryDateFilter()" class="text-[10px] font-extrabold text-rose-500 hover:text-rose-600 hover:underline cursor-pointer">Reset Waktu</button>
               </div>
               
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
+              <div class="grid grid-cols-2 sm:grid-cols-[1fr_1fr_1fr_1.35fr] gap-1.5 sm:gap-2">
                 <!-- Dropdown Tanggal -->
                 <select id="histFilterDate" onchange="applyHistoryDateFilter()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none">
                   <option value="all">Semua Tgl</option>
@@ -1543,8 +1543,8 @@
                 </select>
 
                 <!-- Dropdown Kode BA / Cabang di Riwayat -->
-                <select id="histFilterBa" onchange="applyHistoryDateFilter()" class="bg-amber-50/90 border border-amber-200/90 rounded-xl px-2 py-2.5 text-xs font-black text-amber-900 focus:outline-none">
-                  <option value="all" selected>Semua Cabang (BA)</option>
+                <select id="histFilterBa" onchange="applyHistoryDateFilter()" class="bg-amber-50/90 border border-amber-200/90 rounded-xl px-2.5 py-2.5 text-xs font-black text-amber-900 focus:outline-none">
+                  <option value="all" selected>Semua Cabang</option>
                   <option value="D660">D660 - Ahmad Yani</option>
                   <option value="D661">D661 - Soekarno Hatta</option>
                   <option value="D662">D662 - Bandar Jaya</option>
@@ -1627,7 +1627,7 @@
               </div>
               <div class="min-w-0">
                 <div class="flex items-center flex-wrap gap-2">
-                  <h2 class="text-base sm:text-xl font-black text-slate-900 tracking-tight leading-tight">Pengaturan</h2>
+                  <h2 class="text-base sm:text-xl font-black text-slate-900 tracking-tight leading-tight"><span class="sm:hidden">Settings</span><span class="hidden sm:inline">Pengaturan</span></h2>
                   <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200/80 whitespace-nowrap">
                     Astra Daihatsu DSO
                   </span>
@@ -1816,7 +1816,7 @@
             <div class="flex items-center justify-between pb-3.5 border-b border-slate-100 gap-2">
               <div class="flex items-center space-x-3 min-w-0">
                 <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0 shadow-2xs">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h2"/></svg>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h2"/></svg>
                 </div>
                 <div class="min-w-0">
                   <div class="flex items-center flex-wrap gap-2">
