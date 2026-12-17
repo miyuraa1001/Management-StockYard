@@ -510,3 +510,20 @@ body::before {
 .animate-fade-in {
   animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* Smooth GPU-Accelerated Tab View Transition (Zero Jank / Zero Flash) */
+@keyframes tabViewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-view-enter {
+  animation: tabViewEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
+}

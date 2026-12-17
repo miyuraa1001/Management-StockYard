@@ -9,19 +9,32 @@
 const UI = {
   toastTimeout: null,
 
+  _lastTabSyncTime: 0,
+
   /**
-   * Mengganti tab tampilan utama
+   * Mengganti tab tampilan utama (Dioptimalkan 60fps: Zero Jank, Zero Redundant Renders)
    */
   switchTab(tabName) {
     const tabs = ['dashboard', 'inventory', 'history', 'settings'];
     const target = tabName.toLowerCase();
+    const prevTab = AppState.currentTab;
+    const detailView = document.getElementById('viewModelDetail');
+    const isDetailOpen = detailView && !detailView.classList.contains('hidden');
+
+    // Jika mengetuk tab yang sama & bukan kembali dari detail model, cukup scroll halus ke atas
+    if (prevTab === target && !isDetailOpen) {
+      const vp = document.getElementById('appMainViewport');
+      if (vp && vp.scrollTop > 0) vp.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     AppState.currentTab = target;
 
-    const detailView = document.getElementById('viewModelDetail');
     if (detailView && target !== 'modeldetail') {
       detailView.classList.add('hidden');
     }
 
+    let activeViewEl = null;
     tabs.forEach(t => {
       const viewEl = document.getElementById(`view${this.capitalize(t)}`);
       const btnEl = document.getElementById(`nav-${t}`);
@@ -29,82 +42,88 @@ const UI = {
 
       if (viewEl) {
         if (t === target) {
-          viewEl.classList.remove('hidden');
+          viewEl.classList.remove('hidden', 'tab-view-enter');
+          void viewEl.offsetWidth; // reset animasi halus GPU
+          viewEl.classList.add('tab-view-enter');
+          activeViewEl = viewEl;
         } else {
           viewEl.classList.add('hidden');
+          viewEl.classList.remove('tab-view-enter');
         }
       }
 
       const isNavActive = (t === target) || (target === 'modeldetail' && t === 'inventory');
-      if (btnEl) {
-        if (isNavActive) {
-          btnEl.classList.add('active');
-        } else {
-          btnEl.classList.remove('active');
-        }
-      }
-
-      if (deskBtnEl) {
-        if (isNavActive) {
-          deskBtnEl.classList.add('active');
-        } else {
-          deskBtnEl.classList.remove('active');
-        }
-      }
+      if (btnEl) btnEl.classList.toggle('active', isNavActive);
+      if (deskBtnEl) deskBtnEl.classList.toggle('active', isNavActive);
     });
 
-    if (target === 'dashboard') {
-      if (typeof this.applyDashboardDateFilter === 'function') {
-        this.applyDashboardDateFilter();
-      }
-      this.renderDashboardActivities();
-      this.updateDashboardKpis();
-      if (typeof this.startHeroAutoScroll === 'function') {
-        this.startHeroAutoScroll();
-      }
-    } else {
-      if (typeof this.stopHeroAutoScroll === 'function') {
-        this.stopHeroAutoScroll();
-      }
-    }
-    if (target === 'inventory') {
-      if (this._inventoryViewMode === 'branches') {
-        this.renderInventoryBranchesView();
-      } else {
-        this.renderInventoryList();
-      }
-    }
-    if (target === 'history') this.renderHistoryList();
-    if (target === 'settings') {
-      if (typeof this.checkCloudHealth === 'function') {
-        this.checkCloudHealth();
-      }
-      if (typeof this.applyUserProfile === 'function') {
-        this.applyUserProfile();
-        AppState.updateKpiCounts();
-        this.applyDashboardDateFilter();
-        this.renderInventoryList();
-        this.renderHistoryList();
-      }
-      if (typeof this.syncSettingsPreferences === 'function') {
-        this.syncSettingsPreferences();
-      }
+    // Pastikan elemen .scroll-reveal di tab baru langsung tampil tanpa kedip/hilang sesaat
+    if (activeViewEl) {
+      activeViewEl.querySelectorAll('.scroll-reveal:not(.is-visible)').forEach(el => {
+        el.classList.add('is-visible');
+      });
     }
 
-    // Trigger realtime sync di background saat berganti menu
-    if (window.App && typeof App.syncBackendData === 'function') {
-      App.syncBackendData(true);
-    }
-
-    if (typeof this.initCustomDropdowns === 'function') {
-      this.initCustomDropdowns();
-    }
-
+    // Reset scroll ke atas secara instan sebelum render isi
     const vp = document.getElementById('appMainViewport');
     if (vp) vp.scrollTop = 0;
 
-    if (typeof this.refreshScrollReveal === 'function') {
-      this.refreshScrollReveal();
+    // Hentikan auto-scroll hero jika meninggalkan dashboard
+    if (target !== 'dashboard' && typeof this.stopHeroAutoScroll === 'function') {
+      this.stopHeroAutoScroll();
+    }
+
+    // Jalankan render konten hanya untuk tab aktif di frame berikutnya agar animasi nav 60fps mulus
+    requestAnimationFrame(() => {
+      if (AppState.currentTab !== target) return;
+
+      if (target === 'dashboard') {
+        if (typeof this.applyDashboardDateFilter === 'function') {
+          this.applyDashboardDateFilter();
+        } else {
+          this.renderDashboardActivities();
+          this.updateDashboardKpis();
+        }
+        if (typeof this.startHeroAutoScroll === 'function') {
+          this.startHeroAutoScroll();
+        }
+      } else if (target === 'inventory') {
+        if (this._inventoryViewMode === 'branches') {
+          this.renderInventoryBranchesView();
+        } else {
+          this.renderInventoryList();
+        }
+      } else if (target === 'history') {
+        this.renderHistoryList();
+      } else if (target === 'settings') {
+        if (typeof this.applyUserProfile === 'function') {
+          this.applyUserProfile();
+        }
+        if (typeof this.syncSettingsPreferences === 'function') {
+          this.syncSettingsPreferences();
+        }
+        if (typeof this.checkCloudHealth === 'function') {
+          setTimeout(() => this.checkCloudHealth(), 120);
+        }
+      }
+
+      if (typeof this.initCustomDropdowns === 'function') {
+        this.initCustomDropdowns();
+      }
+      if (typeof this.refreshScrollReveal === 'function') {
+        this.refreshScrollReveal();
+      }
+    });
+
+    // Throttle sinkronisasi background (maks 1x per 15 detik & ditunda 350ms agar animasi selesai mulus)
+    const nowMs = Date.now();
+    if (window.App && typeof App.syncBackendData === 'function' && (nowMs - this._lastTabSyncTime > 15000)) {
+      this._lastTabSyncTime = nowMs;
+      setTimeout(() => {
+        if (AppState.isOnline && !AppState.isLoading) {
+          App.syncBackendData(true);
+        }
+      }, 350);
     }
   },
 
