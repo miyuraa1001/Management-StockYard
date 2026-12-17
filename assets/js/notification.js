@@ -95,8 +95,8 @@ const NotificationService = {
         if (event.data?.action === 'SWITCH_TAB' && event.data.tab) {
           if (typeof UI !== 'undefined' && typeof UI.switchTab === 'function') {
             UI.switchTab(event.data.tab);
-            if (event.data.tab === 'inventory' && event.data.mode === 'branch' && typeof UI.switchInventoryView === 'function') {
-              UI.switchInventoryView('branches');
+            if (event.data.tab === 'inventory' && event.data.mode === 'branch' && typeof UI.setInventoryViewMode === 'function') {
+              UI.setInventoryViewMode('branches');
             }
           }
         }

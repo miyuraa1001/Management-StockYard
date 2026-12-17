@@ -9,7 +9,7 @@
  * 4. Otomatis membersihkan cache versi lama saat pembaruan dideploy
  */
 
-const CACHE_NAME = 'stockyard-pwa-v1.9.5';
+const CACHE_NAME = 'stockyard-pwa-v1.9.7';
 
 // Daftar aset inti App Shell untuk pre-caching
 const STATIC_ASSETS = [
@@ -179,7 +179,7 @@ self.addEventListener('notificationclick', (event) => {
       for (const client of clientList) {
         if (client.url && 'focus' in client) {
           if (notifData.tab && client.postMessage) {
-            client.postMessage({ action: 'SWITCH_TAB', tab: notifData.tab });
+            client.postMessage({ action: 'SWITCH_TAB', tab: notifData.tab, mode: notifData.mode || null });
           }
           return client.focus();
         }

@@ -98,11 +98,17 @@ const App = {
       const el = document.getElementById(id);
       if (el) {
         el.addEventListener('input', () => {
+          if ((id === 'inputVin' || id === 'scanVinInput' || id === 'inputEngine' || id === 'scanEngineInput') && typeof window.autoSyncUnitDataFromHistory === 'function') {
+            window.autoSyncUnitDataFromHistory(false);
+          }
           if (typeof window.checkMutationFormCompleteness === 'function') {
             window.checkMutationFormCompleteness();
           }
         });
         el.addEventListener('change', () => {
+          if ((id === 'inputVin' || id === 'scanVinInput' || id === 'inputEngine' || id === 'scanEngineInput') && typeof window.autoSyncUnitDataFromHistory === 'function') {
+            window.autoSyncUnitDataFromHistory(true);
+          }
           if (typeof window.checkMutationFormCompleteness === 'function') {
             window.checkMutationFormCompleteness();
           }
@@ -336,7 +342,8 @@ const App = {
       id: 'MUT-' + now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0') + '-' + hours + minutes + String(now.getSeconds()).padStart(2, '0'),
       type: mutationType,
       time: timeFormatted,
-      date: dateFormatted,
+      date: now.getDate(),
+      dateStr: dateFormatted,
       day: now.getDate(),
       month: now.getMonth() + 1,
       year: now.getFullYear(),
@@ -704,6 +711,98 @@ window.checkMutationFormCompleteness = function() {
     submitText.textContent = mutationType === 'Unit Masuk' ? 'Simpan & Verifikasi Masuk' : 'Simpan & Verifikasi Keluar';
   }
   return true;
+};
+
+/**
+ * Sinkronisasi otomatis Model, Warna Mobil, No. Rangka/Mesin, dan Cabang Asal (khusus Admin)
+ * dari data riwayat mutasi sebelumnya saat petugas beralih ke Unit Keluar (dari Unit Masuk)
+ * atau Unit Masuk (dari Unit Keluar OKK), untuk mencegah salah input & ketidaksinkronan data.
+ */
+window.autoSyncUnitDataFromHistory = function(showNotification = false) {
+  if (typeof AppState === 'undefined' || typeof AppState.getUnitCurrentStatus !== 'function') return false;
+
+  const vinInput = document.getElementById('inputVin') || document.getElementById('scanVinInput');
+  const engineInput = document.getElementById('inputEngine') || document.getElementById('scanEngineInput');
+  const cleanVin = String(vinInput?.value || document.getElementById('scanVinInput')?.value || '').trim().toUpperCase();
+  const cleanEngine = String(engineInput?.value || document.getElementById('scanEngineInput')?.value || '').trim().toUpperCase();
+  if (!cleanVin && !cleanEngine) return false;
+
+  const mutationType = (document.getElementById('inputMutationType')?.value || 'Unit Masuk').trim();
+  const lastStatus = AppState.getUnitCurrentStatus(cleanVin, cleanEngine);
+  if (!lastStatus) return false;
+
+  // Hanya sinkronkan jika arah mutasi berlawanan dengan status terakhir (siklus valid)
+  const isExitAfterEntry = (mutationType === 'Unit Keluar' && lastStatus.type === 'Unit Masuk');
+  const isEntryAfterExit = (mutationType === 'Unit Masuk' && lastStatus.type === 'Unit Keluar');
+  if (!isExitAfterEntry && !isEntryAfterExit) return false;
+
+  const syncedFields = [];
+
+  // 1. Lengkapi VIN / No. Mesin jika salah satu masih kosong
+  if (!cleanVin && lastStatus.vin && lastStatus.vin !== '-') {
+    const elV1 = document.getElementById('inputVin');
+    const elV2 = document.getElementById('scanVinInput');
+    if (elV1) elV1.value = lastStatus.vin;
+    if (elV2) elV2.value = lastStatus.vin;
+    const sumV = document.getElementById('displaySummaryVin');
+    if (sumV) sumV.textContent = lastStatus.vin;
+  }
+  if (!cleanEngine && lastStatus.engine && lastStatus.engine !== '-') {
+    const elE1 = document.getElementById('inputEngine');
+    const elE2 = document.getElementById('scanEngineInput');
+    if (elE1) elE1.value = lastStatus.engine;
+    if (elE2) elE2.value = lastStatus.engine;
+    const sumE = document.getElementById('displaySummaryEngine');
+    if (sumE) sumE.textContent = lastStatus.engine;
+  }
+
+  // 2. Auto-fill Model Kendaraan sesuai data sebelumnya
+  const modelEl = document.getElementById('inputCarModel');
+  if (modelEl && lastStatus.model && lastStatus.model !== '-') {
+    const canonicalModel = (typeof AppState.getModelCatalogItem === 'function'
+      ? AppState.getModelCatalogItem(lastStatus.model)?.model
+      : null) || lastStatus.model;
+    if (canonicalModel) {
+      modelEl.value = canonicalModel;
+      syncedFields.push('Model');
+    }
+  }
+
+  // 3. Auto-fill Warna Mobil sesuai data sebelumnya
+  const colorEl = document.getElementById('inputCarColor');
+  if (colorEl && lastStatus.color && lastStatus.color !== '-' && lastStatus.color !== 'Standard') {
+    colorEl.value = lastStatus.color;
+    syncedFields.push('Warna');
+  }
+
+  // 4. Auto-fill Cabang / Kode BA (KHUSUS ADMIN yang bisa memilih cabang)
+  const isAdmin = typeof AppState.isAdmin === 'function' && AppState.isAdmin();
+  const noBaEl = document.getElementById('inputNoBa');
+  if (isAdmin && noBaEl) {
+    const candidateBranch = isExitAfterEntry
+      ? lastStatus.branch
+      : (lastStatus.destinationBranch && lastStatus.destinationBranch !== '-' ? lastStatus.destinationBranch : '');
+    const branchCodeMatch = String(candidateBranch || '').match(/D66[0-4]/i);
+    if (branchCodeMatch) {
+      const formattedBranch = (typeof CONFIG !== 'undefined' && typeof CONFIG.formatBranch === 'function')
+        ? CONFIG.formatBranch(branchCodeMatch[0].toUpperCase())
+        : candidateBranch;
+      noBaEl.value = formattedBranch;
+      syncedFields.push('Cabang');
+    }
+  }
+
+  // Perbarui seluruh tampilan trigger Bottom Sheet Picker (Model, Warna + Swatch, Cabang, & Tujuan)
+  if (typeof UI !== 'undefined' && typeof UI.syncAllFormTriggers === 'function') {
+    UI.syncAllFormTriggers();
+  }
+
+  if (showNotification && syncedFields.length > 0 && typeof UI !== 'undefined' && typeof UI.showToast === 'function') {
+    const sourceLabel = isExitAfterEntry ? 'Unit Masuk sebelumnya' : 'Unit Keluar OKK sebelumnya';
+    UI.showToast(`✨ ${syncedFields.join(', ')} otomatis disinkronkan dari data ${sourceLabel}!`, 4000);
+  }
+
+  return syncedFields.length > 0;
 };
 
 /**

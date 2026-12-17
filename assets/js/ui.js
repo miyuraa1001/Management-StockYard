@@ -1894,7 +1894,7 @@ const UI = {
       this.showToast('Memproses validasi penerimaan unit...', 'info');
 
       const now = new Date();
-      const currentUser = (typeof AppState !== 'undefined' && AppState.user) ? AppState.user : { name: 'Admin DSO', branch: 'Sentra Lampung • Astra Daihatsu DSO Lampung' };
+      const currentUser = (typeof AppState !== 'undefined' && AppState.userProfile) ? AppState.userProfile : { name: 'Admin DSO', branch: 'Sentra Lampung • Astra Daihatsu DSO Lampung' };
       const lastExit = (AppState && AppState.historyData ? AppState.historyData : []).find(h => (h.vin || '').toUpperCase() === cleanVin && (h.type || '').includes('Keluar'));
 
       const pad = n => String(n).padStart(2, '0');
@@ -1902,9 +1902,13 @@ const UI = {
       const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
 
       const completionRecord = {
-        id: 'MUT_' + Date.now(),
+        id: 'MUT-' + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + '-' + pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds()),
         timestamp: now.toISOString(),
-        date: dateStr,
+        date: now.getDate(),
+        day: now.getDate(),
+        month: now.getMonth() + 1,
+        year: now.getFullYear(),
+        dateStr: dateStr,
         time: timeStr,
         fullDateStr: dateStr,
         vin: cleanVin,
@@ -1931,8 +1935,8 @@ const UI = {
 
       if (AppState && AppState.historyData) {
         AppState.historyData.unshift(completionRecord);
-        if (typeof StorageService !== 'undefined' && StorageService.saveLocalData) {
-          StorageService.saveLocalData(AppState.historyData);
+        if (typeof AppState.saveToCache === 'function') {
+          AppState.saveToCache();
         }
       }
 
@@ -1969,7 +1973,11 @@ const UI = {
     const input = document.getElementById('inventorySearchInput');
     if (input) input.value = '';
     const ba = document.getElementById('invFilterBa');
-    if (ba) ba.value = 'all';
+    if (ba) {
+      ba.value = (typeof AppState !== 'undefined' && typeof AppState.isAdmin === 'function' && !AppState.isAdmin())
+        ? AppState.getUserBranchCode()
+        : 'all';
+    }
     this.renderInventoryList();
   },
 
@@ -1997,9 +2005,20 @@ const UI = {
    * Helper untuk mengekstrak komponen tanggal, bulan, dan tahun dari item mutasi secara konsisten
    */
   parseItemDate(item) {
-    let d = item.date;
-    let m = item.month;
-    let y = item.year;
+    const rawDate = item.day || item.date;
+    let d = (/^\d{1,2}$/.test(String(rawDate || '').trim())) ? parseInt(rawDate, 10) : null;
+    let m = item.month ? parseInt(item.month, 10) : null;
+    let y = item.year ? parseInt(item.year, 10) : null;
+
+    // 0. Jika item.date berbentuk string DD/MM/YYYY
+    if ((!d || !m || !y) && typeof item.date === 'string' && item.date.includes('/')) {
+      const parts = item.date.trim().split('/');
+      if (parts.length === 3) {
+        d = d || parseInt(parts[0], 10);
+        m = m || parseInt(parts[1], 10);
+        y = y || parseInt(parts[2], 10);
+      }
+    }
 
     // 1. Ekstrak dari timestamp ISO jika ada
     if ((!d || !m || !y) && item.timestamp) {
@@ -2200,8 +2219,11 @@ const UI = {
       timeFormatted = timeFormatted.replace(/\s*WIB/i, '').trim();
 
       let dateFormatted = '';
-      if (item.date && item.month && item.year) {
-        dateFormatted = `${String(item.date).padStart(2, '0')}/${String(item.month).padStart(2, '0')}/${item.year}`;
+      const numericDay = item.day || (/^\d{1,2}$/.test(String(item.date || '').trim()) ? item.date : null);
+      if (numericDay && item.month && item.year) {
+        dateFormatted = `${String(numericDay).padStart(2, '0')}/${String(item.month).padStart(2, '0')}/${item.year}`;
+      } else if (typeof item.date === 'string' && item.date.includes('/')) {
+        dateFormatted = item.date;
       } else if (item.timestamp) {
         const dObj = new Date(item.timestamp);
         if (!isNaN(dObj.getTime())) {
@@ -6102,6 +6124,9 @@ const UI = {
         triggerBadge.className = value === 'Unit Masuk'
           ? 'text-[9px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200'
           : 'text-[9px] font-extrabold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200';
+      }
+      if (typeof window.autoSyncUnitDataFromHistory === 'function') {
+        window.autoSyncUnitDataFromHistory(true);
       }
       if (typeof window.onMutationDocTypeChanged === 'function') {
         window.onMutationDocTypeChanged();
@@ -10360,8 +10385,11 @@ const UI = {
       timeFormatted = timeFormatted.replace(/\s*WIB/i, '').trim();
 
       let dateFormatted = '';
-      if (item.date && item.month && item.year) {
-        dateFormatted = `${String(item.date).padStart(2, '0')}/${String(item.month).padStart(2, '0')}/${item.year}`;
+      const numericDay = item.day || (/^\d{1,2}$/.test(String(item.date || '').trim()) ? item.date : null);
+      if (numericDay && item.month && item.year) {
+        dateFormatted = `${String(numericDay).padStart(2, '0')}/${String(item.month).padStart(2, '0')}/${item.year}`;
+      } else if (typeof item.date === 'string' && item.date.includes('/')) {
+        dateFormatted = item.date;
       } else if (item.timestamp) {
         const dObj = new Date(item.timestamp);
         if (!isNaN(dObj.getTime())) {

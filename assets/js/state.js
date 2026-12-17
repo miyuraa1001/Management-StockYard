@@ -1093,6 +1093,14 @@ const AppState = {
 
       if (isMasuk) {
         const itemBranch = item.noBa || item.branch || item.location || 'D660 - Ahmad Yani';
+        const isExternalUnit = Boolean(
+          item.isExternalArrival ||
+          itemBranch.toLowerCase().includes('luar') ||
+          (item.notes && String(item.notes).toLowerCase().includes('selesai diterima di luar'))
+        );
+        if (isExternalUnit) {
+          continue; // Unit yang sudah diterima di Luar Lampung tidak lagi parkir di pool DSO Lampung
+        }
         if (branchCode !== 'all' && !this.isBranchMatch(itemBranch, branchCode)) {
           continue;
         }
