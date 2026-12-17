@@ -30,7 +30,7 @@ flowchart TB
     subgraph T3["TIER 3: Serverless Backend & Cloud Persistence (Google Workspace)"]
         GAS["Google Apps Script Web App\n(doGet & doPost + LockService)"]
         GS[("Google Spreadsheet Master\n• HistoryMutasi (17 Kolom)\n• Inventory (6 Kolom)\n• UserPIC (10 Kolom)\n• SystemConfig (3 Kolom Key-Value)\n• ReportLogs (12 Kolom Audit Email)")]
-        GD[("Google Drive Archive\n• Foto Fisik Unit\n• Foto Dokumen (SPPDC/BSTKB/OKK)\n• Avatar Profil Petugas")]
+        GD[("Google Drive Archive (3 Sub-Folder Otomatis)\n• Foto_Fisik_Unit (UNIT_MASUK/KELUAR_BA_MODEL_VIN_TS)\n• Foto_Dokumen_Mutasi (DOC_TIPE_MASUK/KELUAR_BA_VIN_TS)\n• Foto_Profil_Petugas (AVATAR_USER_NAMA_TS)")]
         GMAIL["Gmail API & Time-Driven Trigger\n(Rekap Harian Otomatis 08:00 WIB\n& Notifikasi Mutasi Realtime)"]
     end
 
@@ -359,7 +359,10 @@ Seluruh komunikasi frontend-backend melewati endpoint tunggal Vercel Serverless 
 
 ### 6.1 Setup Google Workspace (Sheets, Drive & Apps Script)
 1. Buat Google Spreadsheet Master dengan tepat **5 tab**: `HistoryMutasi`, `Inventory`, `UserPIC`, `SystemConfig`, dan `ReportLogs` sesuai spesifikasi Bab 3.
-2. Buat folder arsip foto di Google Drive (`Foto_Fisik_Unit`, `Foto_Dokumen_Mutasi`, `Foto_Profil_Petugas`) dan atur berbagi ke **"Anyone with the link — Viewer"**.
+2. Siapkan 1 folder induk arsip di Google Drive (salin ID foldernya ke `DRIVE_FOLDER_ID` pada tab `SystemConfig`) dan atur berbagi ke **"Anyone with the link — Viewer"**. Backend `kode.gs` (`getOrCreateDriveSubFolder()` & `saveBase64ImageToDrive()`) akan **otomatis membuat 3 sub-folder** beserta penamaan berkas informatif saat unggahan pertama:
+   - `Foto_Fisik_Unit/` ➔ `UNIT_<MASUK/KELUAR>_<KODE_BA>_<MODEL>_<VIN>_<YYYYMMDD_HHmmss>.jpg`
+   - `Foto_Dokumen_Mutasi/` ➔ `DOC_<SPPDC/BSTKB/OKK>_<MASUK/KELUAR>_<KODE_BA>_<VIN>_<YYYYMMDD_HHmmss>.jpg`
+   - `Foto_Profil_Petugas/` ➔ `AVATAR_<USERNAME>_<NAMA>_<YYYYMMDD_HHmmss>.jpg` *(avatar lama otomatis dipindahkan ke sampah via `setTrashed(true)`)*
 3. Buka **Extensions ➔ Apps Script**, pasang kode backend (`doGet`, `doPost`, `LockService`, Gmail Daily Digest), lalu buka **Project Settings ➔ Script Properties** dan simpan `API_SECRET_TOKEN`.
 4. Klik **Deploy ➔ New deployment ➔ Web app** (*Execute as: Me*, *Who has access: Anyone*), lalu salin **Web App URL** (`https://script.google.com/macros/s/.../exec`).
 5. Buka menu **Triggers** di Apps Script ➔ tambahkan *Time-driven Day timer* pukul **07:00–08:00 WIB** untuk eksekusi pengiriman laporan harian otomatis.

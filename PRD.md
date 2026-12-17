@@ -183,7 +183,7 @@ flowchart LR
   5. Model Kendaraan (13 Model) & 6. Warna Mobil (10 warna standar + ketik kustom) — via *Bottom Sheet Option Picker*
   7. Cabang Asal (`D660`–`D664`, terkunci untuk Security) & 8. Nama Petugas Lapangan
   9. **Cabang Tujuan Pengiriman** (muncul otomatis pada `Unit Keluar` OKK/SPPDC; menolak cabang tujuan = cabang asal; mendukung opsi **Luar Lampung** dengan input kota tujuan & preset SLA 1–4 Hari)
-  10. Foto Fisik Unit & 11. Foto Dokumen (kamera langsung / galeri, kompresi otomatis Canvas)
+  10. Foto Fisik Unit & 11. Foto Dokumen (kamera langsung / galeri, kompresi otomatis Canvas; otomatis tersimpan ke sub-folder Google Drive **`Foto_Fisik_Unit`** & **`Foto_Dokumen_Mutasi`** dengan penamaan informatif `UNIT_<MASUK/KELUAR>_<BA>_<MODEL>_<VIN>_<TS>.jpg` dan `DOC_<TIPE>_<MASUK/KELUAR>_<BA>_<VIN>_<TS>.jpg`)
   12. Catatan Kondisi Unit.
 - **Auto-Sync Data Unit Sebelumnya (`window.autoSyncUnitDataFromHistory`):** Saat petugas memindai ulang VIN atau No. Mesin unit yang sudah tercatat `Unit Masuk` lalu mengalihkan jenis mutasi ke **`Unit Keluar`** (atau sebaliknya saat menerima unit transit `OKK` ke **`Unit Masuk`**), sistem otomatis menyinkronkan **Model Kendaraan**, **Warna Mobil** (termasuk swatch warna), pasangan **VIN/No. Mesin** yang belum terbaca, serta **Cabang Asal** (khusus Admin) sesuai data riwayat sebelumnya sehingga mencegah kesalahan input manual dan ketidakcocokan data.
 - **Validasi Real-Time (`window.checkMutationFormCompleteness`):** Tombol *Simpan & Verifikasi* tetap `disabled` hingga seluruh kolom wajib terisi dan lolos cek anti-duplikat `AppState.evaluateMutationAllowed()`.
@@ -208,7 +208,7 @@ flowchart LR
 ### 5.8 Menu Pengaturan 1-Kolom & Sub-Halaman Edit Profil (`viewSettings`)
 Disusun rapi dalam **1 kolom terpusat (`max-w-5xl`)** dengan urutan 8 kartu:
 1. **Kartu Header Pengaturan** (judul, badge `Astra Daihatsu DSO`, lokasi cabang, versi `v2.27 PRO`).
-2. **Kartu Hero Info User** + Sub-halaman **Edit Profil** (ubah nama & unggah foto terkompresi maks `500×500px`; foto lama dihapus otomatis di Google Drive).
+2. **Kartu Hero Info User** + Sub-halaman **Edit Profil** (ubah nama & unggah foto terkompresi maks `500×500px` ke sub-folder **`Foto_Profil_Petugas`** dengan format `AVATAR_<USERNAME>_<NAMA>_<TS>.jpg`; foto lama dihapus otomatis via `setTrashed(true)` di Google Drive).
 3. **Kartu Pasang Aplikasi (PWA):** Tombol instalasi 1-klik (`beforeinstallprompt`) untuk HP Android & Desktop PC/Laptop (Windows/Mac) serta panduan instalasi Safari iOS.
 4. **Kartu Otomatisasi Laporan (*Admin Only*):** Modal **Jam Analog** untuk jadwal harian/mingguan/bulanan + Modal **Target Email Multi-Chips** per cabang (`DSO LAMPUNG`, `D660`–`D664`) + toggle *Daily Digest*.
 5. **Kartu Durasi Perjalanan Unit Antar Cabang (*Admin Only*):** Manajemen matriks rute SLA *point-to-point* dinamis.
